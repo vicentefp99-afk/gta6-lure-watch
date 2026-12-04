@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:15:00+01:00",
+ "updated": "2026-12-04T16:20:00+01:00",
  "official": {
   "released": "2026-11-19",
   "platforms": "PlayStation 5 and Xbox Series X|S",
@@ -692,6 +692,62 @@
    "reported": "2026-12-04"
   },
   {
+   "type": "site",
+   "value": "play-gta6.top",
+   "lure": "\"Play GTA 6 in your browser\" page that also offers the \"complete leaked PC build\" behind a fake security check",
+   "verdict": "scam",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6-playnow.click",
+   "lure": "Same \"GTA 6 in your browser\" page with a fake \"leaked PC build\" download behind a security check",
+   "verdict": "scam",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "ad-gta6-leak-top.pages.dev",
+   "lure": "\"GTA VI PC LEAK\" page with a Windows launcher (GTA VI .exe) stored on Hugging Face",
+   "verdict": "malware",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "free-gta6-ps5.sellvrya.com",
+   "lure": "\"Free PS5 + GTA 6\" giveaway that collects your email through surveys",
+   "verdict": "scam",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04"
+  },
+  {
    "type": "file",
    "value": "CyberLeek Luncher Open.msi",
    "sha256": "398884e64e18976af9933233898b5398b9102f9af4045b1e5231bab7c92aadcd",
@@ -901,9 +957,25 @@
    ],
    "sha256": "0c50f17b9d31fd392353b737b2d2ed2f34c7340a0d80810f1bcc3b03cecc1f3e",
    "det": "1/68"
+  },
+  {
+   "type": "file",
+   "value": "GTA VI .exe",
+   "sha256": "27ef6b88a6e3c3ecda9aacd091ed789e3fb12bb6e69222ccb81f5f8404c3ab3c",
+   "lure": "New: the launcher from ad-gta6-leak-top.pages.dev. A 10.5 MB Windows program built from the same template as a file flagged as a trojan, stored next to other malware",
+   "verdict": "malware",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ]
   }
  ],
  "log": [
+  {
+   "date": "2026-12-04",
+   "text": "New way to spot fakes early: we now watch newly registered GTA 6 websites and chat channels. First catch: two \"play GTA 6 in your browser\" pages with a fake PC download, a fake \"GTA VI PC LEAK\" launcher stored on Hugging Face, and a fake \"free PS5 + GTA 6\" giveaway. All five are on the list."
+  },
   {
    "date": "2026-12-04",
    "text": "We analysed the last three sites marked \"not yet analysed\": gta6underground.com is flagged as dangerous by 9 security scanners, while gta6free.net and gta6downloadforpc.com turned out to be fakes with no file to download."
