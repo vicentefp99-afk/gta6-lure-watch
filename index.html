@@ -374,6 +374,7 @@ function route(){
   let h=decodeURIComponent(location.hash.slice(1));
   const old=h.match(/^gang-([A-Z])$/);
   if(old&&D){const g=gangOf(old[1]);if(g){h='gang-'+g.slug;history.replaceState(null,'','#'+h)}}
+  if(D&&h.startsWith('gang-')&&!D.gangs.some(g=>'gang-'+g.slug===h)){h='list';history.replaceState(null,'','#list')}
   const v=VIEWS.includes(h)?h:(h.startsWith('gang-')?'groups':'check');
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.top .nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
