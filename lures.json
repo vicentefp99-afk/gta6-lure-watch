@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:00:00+01:00",
+ "updated": "2026-12-04T15:15:00+01:00",
  "official": {
   "released": "2026-11-19",
   "platforms": "PlayStation 5 and Xbox Series X|S",
@@ -501,17 +501,19 @@
   {
    "type": "site",
    "value": "gta6underground.com",
-   "lure": "Pre-release program, 2.4 GB pre-release-access.exe",
-   "verdict": "watch",
+   "lure": "\"Pre-release program\" with a 2.4 GB pre-release-access.exe. 9 of 92 security scanners flag the site; the file itself was never captured",
+   "verdict": "malware",
    "gang": "",
    "first": "2026-11-03",
-   "check": "reported",
+   "check": "verified",
    "sources": [
-    "netcraft"
+    "netcraft",
+    "watch"
    ],
    "status": "offline",
    "statusNote": "Suspended by its registrar",
-   "statusDate": "2026-12-04"
+   "statusDate": "2026-12-04",
+   "det": "9/92"
   },
   {
    "type": "site",
@@ -644,13 +646,14 @@
   {
    "type": "site",
    "value": "gta6downloadforpc.com",
-   "lure": "Cracked GTA VI for Windows; the small print calls it a prank, it is an ad farm",
-   "verdict": "watch",
+   "lure": "\"Cracked GTA VI for Windows\" page full of ads. Its download buttons lead nowhere and the small print calls it a prank",
+   "verdict": "fake",
    "gang": "",
    "first": "2026-11-18",
-   "check": "reported",
+   "check": "verified",
    "sources": [
-    "netcraft"
+    "netcraft",
+    "watch"
    ],
    "status": "live",
    "statusNote": "Still online",
@@ -659,13 +662,14 @@
   {
    "type": "site",
    "value": "gta6free.net",
-   "lure": "Free downloads",
-   "verdict": "watch",
+   "lure": "Fake Rockstar store page offering gta6-ultimate.exe. The file was never captured before the registrar suspended the site",
+   "verdict": "fake",
    "gang": "",
    "first": "2026-11-10",
-   "check": "reported",
+   "check": "verified",
    "sources": [
-    "netcraft"
+    "netcraft",
+    "watch"
    ],
    "status": "offline",
    "statusNote": "Suspended by its registrar",
@@ -900,6 +904,10 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-04",
+   "text": "We analysed the last three sites marked \"not yet analysed\": gta6underground.com is flagged as dangerous by 9 security scanners, while gta6free.net and gta6downloadforpc.com turned out to be fakes with no file to download."
+  },
   {
    "date": "2026-12-04",
    "text": "Every gang now has a name and a code (LW-A to LW-J) and its own public VirusTotal collection with all its sites and files, linked from each gang card."
