@@ -44,7 +44,7 @@ button,input{font:inherit}
 </style>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="lamp" aria-hidden="true"></span>GTA VI <b>Lure Watch</b></div>
-  <nav class="nav"><a href="#check">Check a link</a><a href="#list">Flagged</a><a href="#groups">Gangs</a><a href="#help">If you ran one</a><a href="#defenders">Defenders</a><a href="#log">Updates</a></nav>
+  <nav class="nav"><a href="#check">Check a link</a><a href="#list">Flagged</a><a href="#groups">Gangs</a><a href="#help">If you ran one</a><a href="#log">Updates</a></nav>
   <p class="indep">Independent player-safety project. Not affiliated with Rockstar Games or Take-Two Interactive.</p>
 </div></header>
 
@@ -214,21 +214,6 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 </div></section>
 <div class="rule-line"></div>
 
-<style>
-.def{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.box h3{font-size:22px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;letter-spacing:.02em}
-pre{margin:0;max-height:260px;overflow:auto;font-size:13px;line-height:1.5;background:#120826;color:#e9dcff;padding:10px;border-radius:6px;white-space:pre}
-@media(max-width:760px){.def{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="defenders"><div class="wrap">
-  <div class="head"><h2>For <span>defenders</span></h2></div>
-  <p class="lead">Block lists built from the entries above. Domains are defanged; remove the brackets before importing. Free to use, no credit needed.</p>
-  <div class="def">
-    <div class="box"><h3>Domains <button class="btn ghost" data-copy="doms" type="button">Copy</button></h3><pre id="doms"></pre></div>
-    <div class="box"><h3>SHA-256 <button class="btn ghost" data-copy="hashes" type="button">Copy</button></h3><pre id="hashes"></pre></div>
-  </div>
-</div></section>
 
 <style>
 .log{list-style:none;margin:0;padding:0;border-top:2px solid var(--pink)}
@@ -238,7 +223,7 @@ pre{margin:0;max-height:260px;overflow:auto;font-size:13px;line-height:1.5;backg
 .upd{font:20px Anton,Impact,sans-serif;color:var(--gold)}
 @media(max-width:520px){.log li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
-<section class="band alt" id="log"><div class="wrap">
+<section class="band" id="log"><div class="wrap">
   <div class="head"><h2>Updates</h2><div class="figs"><span>List last updated <span class="upd" id="upd"></span></span></div></div>
   <ul class="log" id="logs"></ul>
   <p class="foot">Independent, non-commercial player-safety project. Not affiliated with Rockstar Games or Take-Two Interactive; the sunset artwork is our own. We don't host or link to leaked files. This page has no trackers and the checker runs in your browser. Sources are the security teams credited on each entry plus our own checks of public malware records.</p>
@@ -266,9 +251,6 @@ function render(){
   $('#gangsTitle').innerHTML=`${D.gangs.length} different gangs, <span>one stolen name</span>`;
   $('#gangs').innerHTML=D.gangs.map(g=>`<article class="gang" id="gang-${esc(g.id)}"><h3><span class="id">${esc(g.id)}</span>${esc(g.name)}</h3><p class="meta">Since ${esc(fmt(g.since))} · ${esc(PAY[g.payload]||'')} · ${g.check==='verified'?'Verified by us':'Reported, not yet re-checked'}</p><p><strong>How it gets you:</strong> ${esc(g.how)}</p><p><strong>What it installs:</strong> ${esc(g.payloadText)}</p><p><strong>Evidence:</strong> ${esc(g.evidence)}</p><p class="meta">Source: ${srcLinks(g.sources)}</p></article>`).join('');
   drawTime();
-  const doms=[...new Set(L.filter(x=>x.type==='site').map(x=>defang(x.value)))];
-  const hs=[...new Set(L.filter(x=>x.sha256).map(x=>x.sha256))];
-  $('#doms').textContent=doms.join('\n');$('#hashes').textContent=hs.join('\n');
   $('#logs').innerHTML=D.log.map(l=>`<li><time>${esc(fmt(l.date))}</time><span>${esc(l.text)}</span></li>`).join('');
   $('#upd').textContent=new Date(D.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 }
@@ -313,7 +295,6 @@ function check(raw){
 $('#form').addEventListener('submit',e=>{e.preventDefault();if(D)check($('#q').value)});
 document.querySelectorAll('[data-eg]').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.dataset.eg;if(D)check(b.dataset.eg)}));
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));if(D)render()}));
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#'+b.dataset.copy).textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',2000)}));
 const ro=new ResizeObserver(()=>{if(D)drawTime()});ro.observe($('#time'));
 
 fetch('lures.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;render();if($('#q').value)check($('#q').value)}).catch(()=>{$('#rows').innerHTML='<tr><td colspan="7" class="empty">The list could not be loaded. Reload the page to try again.</td></tr>'});
