@@ -67,7 +67,7 @@ button,input{font:inherit}
 </style>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="lamp" aria-hidden="true"></span>GTA VI <b>Lure Watch</b></div>
-  <nav class="nav" aria-label="Pages"><a href="#check">Check a link</a><a href="#list">Fake list</a><a href="#groups">Gangs</a><a href="#help">Ran one already?</a><a href="#log">Updates</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="#check">Check a link</a><a href="#list">Fake list</a><a href="#groups">Groups</a><a href="#help">Ran one already?</a><a href="#log">Updates</a></nav>
   <p class="indep">Independent player-safety project. Not affiliated with Rockstar Games or Take-Two Interactive.</p>
 </div></header>
 
@@ -153,7 +153,7 @@ button,input{font:inherit}
   <nav class="go" aria-label="More">
     <a class="gocard" href="#list"><b>The fake list</b><span id="goList">Every fake site and file we have flagged</span></a>
     <a class="gocard" href="#help"><b>Ran one already?</b><span>What to do right now, step by step</span></a>
-    <a class="gocard" href="#groups"><b>The gangs</b><span>Who is behind the fakes</span></a>
+    <a class="gocard" href="#groups"><b>The groups</b><span>Who is behind the fakes</span></a>
   </nav>
 </div></section>
 </div>
@@ -198,7 +198,7 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
     <button class="chip" data-f="watch" aria-pressed="false">Not yet analysed</button>
     <button class="chip" data-f="file" aria-pressed="false">Files only</button>
   </div>
-  <div class="tbl"><table class="stack"><thead><tr><th>Site or file</th><th>What it offers</th><th>Verdict</th><th>Gang</th><th>First seen</th><th>Checked</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading the list…</td></tr></tbody></table></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Site or file</th><th>What it offers</th><th>Verdict</th><th>Group</th><th>First seen</th><th>Checked</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading the list…</td></tr></tbody></table></div>
   <p class="note">Website names are written with [.] so they can't be clicked by accident. "Verified" means we checked the file or site record ourselves; "reported" means a named security team reported it and we have not re-checked it yet.</p>
 </div></section>
 
@@ -245,9 +245,9 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 
 </style>
 <section class="band page view" data-view="groups" id="groups" hidden><div class="wrap">
-  <div class="head"><h2 id="gangsTitle">Different gangs, one stolen name</h2></div>
+  <div class="head"><h2 id="gangsTitle">Different groups, one stolen name</h2></div>
   <p class="lead">These groups share no servers, malware or payment accounts. They borrowed the CyberLeek name and the GTA VI moment, and none of them is linked to the person who leaked the game. Dates show when each one first appeared.</p>
-  <div class="tl" id="time" aria-label="Activity timeline: when each gang first appeared and whether its sites are online today"></div>
+  <div class="tl" id="time" aria-label="Activity timeline: when each group first appeared and whether its sites are online today"></div>
   <div class="gangs" id="gangs"></div>
 </div></section>
 
@@ -305,11 +305,11 @@ const srcLinks=ids=>(ids||[]).map(id=>{const s=D.sources[id];if(!s)return'';retu
 function render(){
   const L=D.lures;
   const n=k=>L.filter(x=>x.verdict===k).length;
-  $('#figs').innerHTML=`<span><b>${L.length}</b>flagged</span><span><b>${n('malware')}</b>malware</span><span><b>${n('scam')}</b>scams</span><span><b>${D.gangs.length}</b>gangs</span><span><b>${L.filter(x=>x.status==='live').length}</b>still live</span><span><b>${L.filter(x=>x.status==='offline').length}</b>already offline</span>`;
+  $('#figs').innerHTML=`<span><b>${L.length}</b>flagged</span><span><b>${n('malware')}</b>malware</span><span><b>${n('scam')}</b>scams</span><span><b>${D.gangs.length}</b>groups</span><span><b>${L.filter(x=>x.status==='live').length}</b>still live</span><span><b>${L.filter(x=>x.status==='offline').length}</b>already offline</span>`;
   document.querySelectorAll('.chip').forEach(c=>{const f=c.dataset.f;if(['malware','scam','fake','watch'].includes(f))c.hidden=!L.some(x=>x.verdict===f)});
   const rows=L.filter(x=>filter==='all'?true:filter==='file'?x.type==='file':filter==='live'?x.status==='live':x.verdict===filter);
-  $('#rows').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Site or file"><span class="ioc">${esc(x.type==='site'?defang(x.value):x.value)}</span>${x.sha256?`<span class="hash ioc">${esc(x.sha256.slice(0,16))}…</span>`:''}${x.status?`<span class="st ${esc(x.status)}">${esc(ST[x.status]||'')}${x.status==='offline'&&x.statusNote?': '+esc(x.statusNote.toLowerCase()):''}</span>`:''}${x.reported&&x.status!=='offline'?`<span class="st">Takedown requested ${esc(fmt(x.reported))}</span>`:''}</td><td data-l="Offers">${esc(x.lure)}</td><td data-l="Verdict"><span class="tag ${esc(x.verdict)}">${esc(VERD[x.verdict]||x.verdict)}</span>${x.det?` <span class="chk">${esc(x.det)} engines</span>`:''}</td><td data-l="Gang">${x.gang&&gangOf(x.gang)?`<a href="#gang-${esc(gangOf(x.gang).slug)}">${esc(gName(gangOf(x.gang)))}</a>`:'–'}</td><td data-l="First seen" class="nowrap">${esc(fmt(x.first))}</td><td data-l="Checked" class="chk">${x.check==='verified'?'Verified':'Reported'}</td><td data-l="Source" class="src">${srcLinks(x.sources)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${filter==='live'?'None of the flagged sites is online right now. Tap All to see the full list.':'Nothing in this view.'}</td></tr>`;
-  $('#gangsTitle').innerHTML=`${D.gangs.length} different gangs, <span>one stolen name</span>`;
+  $('#rows').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Site or file"><span class="ioc">${esc(x.type==='site'?defang(x.value):x.value)}</span>${x.sha256?`<span class="hash ioc">${esc(x.sha256.slice(0,16))}…</span>`:''}${x.status?`<span class="st ${esc(x.status)}">${esc(ST[x.status]||'')}${x.status==='offline'&&x.statusNote?': '+esc(x.statusNote.toLowerCase()):''}</span>`:''}${x.reported&&x.status!=='offline'?`<span class="st">Takedown requested ${esc(fmt(x.reported))}</span>`:''}</td><td data-l="Offers">${esc(x.lure)}</td><td data-l="Verdict"><span class="tag ${esc(x.verdict)}">${esc(VERD[x.verdict]||x.verdict)}</span>${x.det?` <span class="chk">${esc(x.det)} engines</span>`:''}</td><td data-l="Group">${x.gang&&gangOf(x.gang)?`<a href="#gang-${esc(gangOf(x.gang).slug)}">${esc(gName(gangOf(x.gang)))}</a>`:'–'}</td><td data-l="First seen" class="nowrap">${esc(fmt(x.first))}</td><td data-l="Checked" class="chk">${x.check==='verified'?'Verified':'Reported'}</td><td data-l="Source" class="src">${srcLinks(x.sources)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${filter==='live'?'None of the flagged sites is online right now. Tap All to see the full list.':'Nothing in this view.'}</td></tr>`;
+  $('#gangsTitle').innerHTML=`${D.gangs.length} different groups, <span>one stolen name</span>`;
   $('#gangs').innerHTML=D.gangs.map(g=>`<article class="gang" id="gang-${esc(g.slug)}"><h3><span class="id" aria-hidden="true">${esc(gIni(g))}</span>${esc(gName(g))}</h3>${g.nick?`<p class="code">${esc(g.name)}</p>`:''}<p class="meta"><span class="st2 ${gangStatus(g)}"><i></i>${STG[gangStatus(g)]}</span> · Since ${esc(fmt(g.since))} · ${esc(PAY[g.payload]||'')} · ${g.check==='verified'?'Verified by us':'Reported, not yet re-checked'}</p><p><strong>How it gets you:</strong> ${esc(g.how)}</p><p><strong>What it installs:</strong> ${esc(g.payloadText)}</p><p><strong>Evidence:</strong> ${esc(g.evidence)}</p><p class="meta">Source: ${srcLinks(g.sources)}</p>${g.vt?`<p class="vt"><a href="${esc(g.vt)}" rel="noopener" target="_blank">All its sites and files on VirusTotal ↗</a></p>`:''}</article>`).join('');
   drawTime();
   $('#logs').innerHTML=D.log.map(l=>`<li><time>${esc(fmt(l.date))}</time><span>${esc(l.text)}</span></li>`).join('');
@@ -333,9 +333,9 @@ function drawTime(){
   const order=[...D.gangs].sort((a,b)=>a.since<b.since?-1:1);
   const lines=months.map(([d])=>`<span class="gl" style="left:${pos(d)}%"></span>`).join('')+evs.map(([d])=>`<span class="evl" style="left:${pos(d)}%"></span>`).join('');
   const key=`<div class="tl-key"><span><i style="width:9px;height:9px;background:var(--pink);transform:rotate(45deg);display:inline-block"></i>First seen</span><span><i style="width:18px;height:2px;background:#5c4a82;display:inline-block"></i>Tracked since</span><span class="st2 live"><i></i>Online</span><span class="st2 dormant"><i></i>Dormant</span><span class="st2 down"><i></i>Offline</span><span class="st2 files"><i></i>Files only</span></div>`;
-  let rows=`<div class="tl-row tl-hdr"><div class="hd nm">Gang</div><div class="hd trk tl-axis">${months.map(([d,l])=>`<span class="m" style="left:${pos(d)}%">${l}</span>`).join('')}${evs.map(([d],i)=>`<span class="e" style="left:${pos(d)}%" title="${esc(evs[i][1])}">${i+1}</span>`).join('')}</div><div class="hd pay">Payload</div><div class="hd sth">Status today</div></div>`;
+  let rows=`<div class="tl-row tl-hdr"><div class="hd nm">Group</div><div class="hd trk tl-axis">${months.map(([d,l])=>`<span class="m" style="left:${pos(d)}%">${l}</span>`).join('')}${evs.map(([d],i)=>`<span class="e" style="left:${pos(d)}%" title="${esc(evs[i][1])}">${i+1}</span>`).join('')}</div><div class="hd pay">Payload</div><div class="hd sth">Status today</div></div>`;
   rows+=order.map(g=>{const st=gangStatus(g);const x=pos(g.since);return `<div class="tl-row"><div class="tl-name"><a href="#gang-${esc(g.slug)}">${esc(gName(g))}</a></div><div class="tl-track">${lines}<span class="span" style="left:${x}%;width:${Math.max(0,tpos-x).toFixed(2)}%"></span><span class="first" style="left:${x}%" title="First seen ${esc(fmt(g.since))}"></span></div><div class="tl-pay">${esc(PAY[g.payload]||'')}</div><div class="tl-st"><span class="st2 ${st}"><i></i>${STG[st]}</span></div></div>`}).join('');
-  box.innerHTML=`<div class="tl-top"><h3>Activity timeline</h3>${key}</div><div class="tl-grid">${rows}</div><div class="tl-foot">${evs.map(([d,l],i)=>`<span><b>${i+1}</b>${esc(l)} (${esc(fmt(d))})</span>`).join('')}<span>Status is from today's check of each gang's known sites.</span></div>`;
+  box.innerHTML=`<div class="tl-top"><h3>Activity timeline</h3>${key}</div><div class="tl-grid">${rows}</div><div class="tl-foot">${evs.map(([d,l],i)=>`<span><b>${i+1}</b>${esc(l)} (${esc(fmt(d))})</span>`).join('')}<span>Status is from today's check of each group's known sites.</span></div>`;
 }
 
 function norm(raw){return raw.trim().toLowerCase().replace(/\[\.\]/g,'.').replace(/^hxxp/,'http')}
@@ -357,7 +357,7 @@ function check(raw){
     const worst=['malware','scam','fake','watch'].find(k=>hits.some(h=>h.verdict===k));
     const g=D.gangs.find(g=>g.id===hits[0].gang);
     v.className='verdict '+worst;
-    v.innerHTML=`<h3>On our list: ${esc(VERD[worst])}</h3>`+hits.map(h=>`<p><strong>${esc(h.type==='site'?defang(h.value):h.value)}</strong>: ${esc(h.lure)}.${h.status==='live'?' <strong>It is still online.</strong>':h.status==='offline'?' It is offline now, but copies come back under new names.':''}</p>`).join('')+(g?`<p>${esc(g.payloadText)} <a href="#gang-${esc(g.slug)}">See the "${esc(gName(g))}" gang</a>.</p>`:'')+`<p>Don't download or run it. <a href="#help">Ran it already?</a></p>`;return}
+    v.innerHTML=`<h3>On our list: ${esc(VERD[worst])}</h3>`+hits.map(h=>`<p><strong>${esc(h.type==='site'?defang(h.value):h.value)}</strong>: ${esc(h.lure)}.${h.status==='live'?' <strong>It is still online.</strong>':h.status==='offline'?' It is offline now, but copies come back under new names.':''}</p>`).join('')+(g?`<p>${esc(g.payloadText)} <a href="#gang-${esc(g.slug)}">See the "${esc(gName(g))}" group</a>.</p>`:'')+`<p>Don't download or run it. <a href="#help">Ran it already?</a></p>`;return}
   if(host&&OFFICIAL.some(o=>host===o||host.endsWith('.'+o))){v.className='verdict ok';v.innerHTML=`<h3>Official domain</h3><p>${esc(defang(host))} belongs to Rockstar, Sony, Microsoft or Take-Two. Still, these companies offer no PC or mobile download of GTA VI.</p>`;return}
   const gta=/(gta.?(6|vi)\b|gta6|gtavi|grand.?theft.?auto.?(6|vi)|cyberleek)/.test(s);
   const bait=/(download|pc|launcher|crack|apk|beta|demo|leak|free|exe|zip|rar|iso|msi|cloud|port|key|setup|install|mobile|android|ios)/.test(s);
@@ -369,7 +369,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();if(D)check($('#q').v
 document.querySelectorAll('[data-eg]').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.dataset.eg;if(D)check(b.dataset.eg)}));
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));if(D)render()}));
 const VIEWS=['check','list','groups','help','log'];
-const TITLES={check:'GTA VI Lure Watch',list:'Fake list',groups:'Gangs',help:'Ran one already?',log:'Updates'};
+const TITLES={check:'GTA VI Lure Watch',list:'Fake list',groups:'Groups',help:'Ran one already?',log:'Updates'};
 function route(){
   let h=decodeURIComponent(location.hash.slice(1));
   const old=h.match(/^gang-([A-Z])$/);
