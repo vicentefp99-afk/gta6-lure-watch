@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:35:00+01:00",
+ "updated": "2026-12-04T19:10:00+01:00",
  "official": {
   "released": "2026-11-19",
   "platforms": "PlayStation 5 and Xbox Series X|S",
@@ -159,40 +159,6 @@
    "slug": "empty-launcher"
   },
   {
-   "id": "G",
-   "name": "GTA6Cloud",
-   "since": "2026-11-15",
-   "how": "A fake app to stream the console game to a PC. It asks you to paste a command into Windows Run (Win+R).",
-   "payload": "stealer",
-   "payloadText": "A password, session and crypto stealer.",
-   "evidence": "Reported by Bitdefender. Hosted with privacy registration on bulletproof hosting. We have not re-checked the sample yet.",
-   "check": "reported",
-   "sources": [
-    "bitdefender"
-   ],
-   "code": "LW-G",
-   "nick": "Cloud Paste",
-   "vt": "https://www.virustotal.com/gui/collection/418399a7f69aef3f045db2ae6773847b4b9c248b84b76d57eed76857418630a0",
-   "slug": "cloud-paste"
-  },
-  {
-   "id": "H",
-   "name": "Wallet drainer",
-   "since": "2026-08-25",
-   "how": "A fan countdown site sells a leaked copy for $50 or 1 SOL and asks you to connect a crypto wallet.",
-   "payload": "drainer",
-   "payloadText": "A wallet drainer that asks you to approve a transfer of nearly everything in the wallet.",
-   "evidence": "Reported by Malwarebytes. The receiving wallet in the page code was last active months before the GTA VI lures, which suggests a reused drainer service.",
-   "check": "reported",
-   "sources": [
-    "mbdrain"
-   ],
-   "code": "LW-H",
-   "nick": "Wallet Drain",
-   "vt": "https://www.virustotal.com/gui/collection/6c66392ed5af4bd97e2d6ae95c784899c6402ea56fe9142378cbb1e3aaa98180",
-   "slug": "wallet-drain"
-  },
-  {
    "id": "I",
    "name": "gta.exe dropper",
    "since": "2026-12-04",
@@ -251,7 +217,7 @@
    "how": "Pages on GitHub titled \"GTA 6 PC Download\", with a fake screenshot of a PlayStation emulator for PC. The \"FOR WINDOWS\" link bounces through a short link to a 99 MB ZIP on GitLab.",
    "payload": "unknown",
    "payloadText": "An installer hidden among junk files. It sets up a hidden script in a folder named to look like part of Windows. What it downloads next is not known yet.",
-   "evidence": "Four GitHub accounts opened on the same day posted the pages within 25 minutes. No antivirus flagged the ZIP when we checked. The same uploader has posted four earlier versions since 19 November.",
+   "evidence": "This is a general malware campaign that uses GTA VI as one of several baits; we list it for its GTA VI pages. Four GitHub accounts opened on the same day posted the pages within 25 minutes. No antivirus flagged the ZIP when we checked. The same uploader has posted four earlier versions since 19 November.",
    "check": "verified",
    "sources": [
     "watch"
@@ -454,7 +420,7 @@
    "value": "gta6cloud.nexus",
    "lure": "Stream GTA VI to your PC, paste a command into Win+R",
    "verdict": "malware",
-   "gang": "G",
+   "gang": "",
    "first": "2026-11-15",
    "check": "reported",
    "sources": [
@@ -469,7 +435,7 @@
    "value": "centrodigestionedellarapina.life",
    "lure": "Wallet drainer behind a leaked-copy offer",
    "verdict": "scam",
-   "gang": "H",
+   "gang": "",
    "first": "2026-09-01",
    "check": "reported",
    "sources": [
@@ -484,7 +450,7 @@
    "value": "dasunerforschtelandamendederwelt.sbs",
    "lure": "Wallet drainer behind a leaked-copy offer",
    "verdict": "scam",
-   "gang": "H",
+   "gang": "",
    "first": "2026-09-01",
    "check": "reported",
    "sources": [
@@ -942,7 +908,7 @@
    "sha256": "",
    "lure": "Fake streaming client from GTA6Cloud.zip",
    "verdict": "malware",
-   "gang": "G",
+   "gang": "",
    "first": "2026-11-20",
    "check": "reported",
    "sources": [
@@ -1079,6 +1045,10 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-04",
+   "text": "Correction: GTA6Cloud and the wallet-drainer sites are no longer listed as separate groups, because they come only from reports by Bitdefender and Malwarebytes that we have not re-checked. They remain on the list, credited to those researchers. Hello Gists is now described as a general malware campaign that also uses GTA VI as bait."
+  },
   {
    "date": "2026-12-04",
    "text": "We now call them \"groups\" instead of \"gangs\": we can see which fakes share the same setup, but not whether one crew runs each. Paste & Play, Hello Gists and RobRub Launcher now have public VirusTotal collections too, and we added new evidence: Paste & Play's server also offered a 105 MB installer, and RobRub Launcher's server was still handing out a password stealer today."
