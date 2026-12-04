@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:50:00+01:00",
+ "updated": "2026-12-04T18:35:00+01:00",
  "official": {
   "released": "2026-11-19",
   "platforms": "PlayStation 5 and Xbox Series X|S",
@@ -234,13 +234,13 @@
    "since": "2026-11-26",
    "how": "Pages that promise GTA 6 in your browser. The Play and Download buttons open a fake Cloudflare \"are you human\" check that tells you to press Windows + R, paste and press Enter.",
    "payload": "unknown",
-   "payloadText": "Pasting runs a hidden program from the gang's server. It sends your PC's name and your user name to them, then runs more code we have not identified yet.",
+   "payloadText": "Pasting runs a hidden program from the group's server. It sends your PC's name and your user name to them, then runs more code we have not identified yet.",
    "evidence": "We read the check page in a sandbox: it copies the command to your clipboard by itself. The same kit runs on three sites, and partners get paid for every PC that runs the command. A real website never asks you to paste anything into Windows.",
    "check": "verified",
    "sources": [
     "watch"
    ],
-   "vt": ""
+   "vt": "https://www.virustotal.com/gui/collection/44475775c9cd4f3d25a8a9761d17cfe9500faae21573fbca2662c74b37bf5354"
   },
   {
    "id": "L",
@@ -256,7 +256,7 @@
    "sources": [
     "watch"
    ],
-   "vt": ""
+   "vt": "https://www.virustotal.com/gui/collection/eedb5713d841c4df57f545fccd290ec09ee18abf762a23097bf87703e33f73b7"
   },
   {
    "id": "M",
@@ -266,13 +266,13 @@
    "since": "2026-11-19",
    "how": "A page called \"GTA VI PC LEAK\" offers a Windows launcher stored on Hugging Face, a file-sharing site for AI projects, next to fake cheats for other games.",
    "payload": "stealer",
-   "payloadText": "The launcher downloads a second program from the gang's server. That server has handed out SalatStealer, which steals passwords, crypto wallets and Telegram logins.",
+   "payloadText": "The launcher downloads a second program from the group's server. That server has handed out SalatStealer, which steals passwords, crypto wallets and Telegram logins.",
    "evidence": "VirusTotal had never seen the launcher when we found it; 3 of 70 engines flag it now. The same builder made launchers for other games in the same folder, which was downloaded 423 times.",
    "check": "verified",
    "sources": [
     "watch"
    ],
-   "vt": ""
+   "vt": "https://www.virustotal.com/gui/collection/971e1173cb005a1ad6a7d9b86c5bdb0366b677b86bdaa9bd9b4e3af587bdf6aa"
   }
  ],
  "lures": [
@@ -1081,7 +1081,11 @@
  "log": [
   {
    "date": "2026-12-04",
-   "text": "The gangs now go by their names, like \"VICE Zip\" or \"Unlock Fee\", instead of codes. Three new gangs joined: Paste & Play (fake \"play in your browser\" pages), Hello Gists (fake download pages on GitHub) and RobRub Launcher (a fake launcher on Hugging Face)."
+   "text": "We now call them \"groups\" instead of \"gangs\": we can see which fakes share the same setup, but not whether one crew runs each. Paste & Play, Hello Gists and RobRub Launcher now have public VirusTotal collections too, and we added new evidence: Paste & Play's server also offered a 105 MB installer, and RobRub Launcher's server was still handing out a password stealer today."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "The groups now go by their names, like \"VICE Zip\" or \"Unlock Fee\", instead of codes. Three new groups joined: Paste & Play (fake \"play in your browser\" pages), Hello Gists (fake download pages on GitHub) and RobRub Launcher (a fake launcher on Hugging Face)."
   },
   {
    "date": "2026-12-04",
@@ -1097,7 +1101,7 @@
   },
   {
    "date": "2026-12-04",
-   "text": "Every gang now has a name and a code (LW-A to LW-J) and its own public VirusTotal collection with all its sites and files, linked from each gang card."
+   "text": "Every group now has a name and a code (LW-A to LW-J) and its own public VirusTotal collection with all its sites and files, linked from each group card."
   },
   {
    "date": "2026-12-04",
@@ -1109,7 +1113,7 @@
   },
   {
    "date": "2026-12-04",
-   "text": "New gang J: gta6download.club promises a 112 GB pirated copy and \"0 threats on VirusTotal\". The real file is a 21 MB ZIP flagged by 16 of 68 engines as a password stealer."
+   "text": "New group J: gta6download.club promises a 112 GB pirated copy and \"0 threats on VirusTotal\". The real file is a 21 MB ZIP flagged by 16 of 68 engines as a password stealer."
   },
   {
    "date": "2026-12-04",
