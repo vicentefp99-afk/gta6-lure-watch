@@ -17,7 +17,7 @@
    LAYOUT laptop: sunset band with title, then checker beside the rule panel; phone: band, title, checker, rule */
 :root{color-scheme:dark;--bg:#140a26;--panel:#1f1238;--panel2:#2a1747;--ink:#fdf2ff;--mute:#cdbbe6;--line:#3f2a68;--pink:#ff3d8b;--orange:#ff8c42;--gold:#ffd166;--teal:#19c2c2;--red:#ff2e4d;--scam:#ff8c42;--fake:#8f84b8;--watch:#ffd166;--ok:#3ee6a0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0;text-wrap:balance}
 a{color:var(--gold)}
@@ -42,9 +42,32 @@ button,input{font:inherit}
 .nav a:hover,.nav a:focus-visible{color:var(--gold);text-decoration:underline}
 .indep{width:100%;font-size:12px;color:#a996c7;margin:0}
 </style>
+<style>
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:20;box-shadow:0 2px 0 #ff3d8b33}
+.nav{gap:6px;font-size:15px}
+.nav a{flex:none;color:var(--ink);padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap;font-weight:500}
+.nav a:hover,.nav a:focus-visible{color:var(--gold);border-color:var(--gold);text-decoration:none}
+.nav a[aria-current=page]{background:linear-gradient(90deg,var(--pink),var(--orange));color:#1a0a1f;border-color:transparent;font-weight:700}
+@media(max-width:700px){.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.top .indep{display:none}.nav a{padding:6px 12px;font-size:14px}}
+.view{animation:viewin .2s ease-out}
+@keyframes viewin{from{opacity:0;transform:translateY(6px)}}
+.page{min-height:62vh}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:clamp(18px,3vw,30px)}
+.gocard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gocard b{font:24px Anton,Impact,sans-serif;letter-spacing:.02em;color:var(--gold)}
+.gocard span{color:var(--mute);font-size:14px}
+.gocard:hover,.gocard:focus-visible{border-color:var(--pink);outline:none;box-shadow:0 0 0 1px var(--pink)}
+.cta-band{background:linear-gradient(90deg,#2a1747,#3a1650)}
+.cta-band .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.cta-band p{margin:0;font-size:18px}
+.cta-band a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.site-foot{padding-block:22px;background:#0c0517}
+.site-foot .foot{margin:0}
+</style>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="lamp" aria-hidden="true"></span>GTA VI <b>Lure Watch</b></div>
-  <nav class="nav"><a href="#check">Check a link</a><a href="#list">Flagged</a><a href="#groups">Gangs</a><a href="#help">If you ran one</a><a href="#log">Updates</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="#check">Check a link</a><a href="#list">Fake list</a><a href="#groups">Gangs</a><a href="#help">Ran one already?</a><a href="#log">Updates</a></nav>
   <p class="indep">Independent player-safety project. Not affiliated with Rockstar Games or Take-Two Interactive.</p>
 </div></header>
 
@@ -56,6 +79,7 @@ button,input{font:inherit}
 .sun h1 em{font-style:normal;color:var(--gold)}
 @media(max-width:700px){.sun .title{right:16px}.sun h1{font-size:clamp(30px,8.5vw,40px)}}
 </style>
+<div class="view" data-view="check">
 <section class="sun" aria-label="Sunset over the sea with palm trees">
   <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -126,7 +150,13 @@ button,input{font:inherit}
       <p class="small">A real Xbox build did leak in November. It is stolen, and copies passed around are easy to tamper with. We never link to it.</p>
     </aside>
   </div>
+  <nav class="go" aria-label="More">
+    <a class="gocard" href="#list"><b>The fake list</b><span id="goList">Every fake site and file we have flagged</span></a>
+    <a class="gocard" href="#help"><b>Ran one already?</b><span>What to do right now, step by step</span></a>
+    <a class="gocard" href="#groups"><b>The gangs</b><span>Who is behind the fakes</span></a>
+  </nav>
 </div></section>
+</div>
 
 <style>
 .alt{background:var(--panel);border-block:1px solid var(--line)}
@@ -154,7 +184,7 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 @media(max-width:700px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}
 </style>
-<section class="band alt" id="list"><div class="wrap">
+<section class="band page view" data-view="list" id="list" hidden><div class="wrap">
   <div class="head">
     <h2>Flagged <span>right now</span></h2>
     <div class="figs" id="figs"></div>
@@ -171,7 +201,6 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
   <div class="tbl"><table class="stack"><thead><tr><th>Site or file</th><th>What it offers</th><th>Verdict</th><th>Gang</th><th>First seen</th><th>Checked</th><th>Source</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading the list…</td></tr></tbody></table></div>
   <p class="note">Website names are written with [.] so they can't be clicked by accident. "Verified" means we checked the file or site record ourselves; "reported" means a named security team reported it and we have not re-checked it yet.</p>
 </div></section>
-<div class="rule-line"></div>
 
 <style>
 .time{position:relative;height:120px;margin:8px 0 30px;border-bottom:2px solid var(--teal)}
@@ -189,7 +218,7 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .lead{max-width:70ch;margin:0 0 18px;color:var(--mute)}
 @media(max-width:600px){.ev span{display:none}}
 </style>
-<section class="band" id="groups"><div class="wrap">
+<section class="band page view" data-view="groups" id="groups" hidden><div class="wrap">
   <div class="head"><h2 id="gangsTitle">Different gangs, one stolen name</h2></div>
   <p class="lead">These groups share no servers, malware or payment accounts. They borrowed the CyberLeek name and the GTA VI moment, and none of them is linked to the person who leaked the game. Dates show when each one first appeared.</p>
   <div class="time" id="time" aria-label="Timeline of when each gang appeared"></div>
@@ -203,7 +232,7 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .help ol{margin:0;padding-left:20px}
 .help li{margin:4px 0}
 </style>
-<section class="band alt" id="help"><div class="wrap">
+<section class="band page view" data-view="help" id="help" hidden><div class="wrap">
   <div class="head"><h2>If you already <span>ran one</span></h2></div>
   <div class="help">
     <div><h3>Password stealer</h3><ol><li>Unplug the PC from the internet.</li><li>From another, clean device, change your passwords: email first, then Steam, Discord, Rockstar, banks.</li><li>Log out of all sessions in each account; a new password alone doesn't end stolen sessions.</li><li>Move crypto to a new wallet created on a clean device.</li><li>Then reset or reinstall Windows.</li></ol></div>
@@ -212,8 +241,6 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
     <div><h3>Wallet connected or approved</h3><ol><li>Move what is left to a new wallet straight away.</li><li>Revoke token approvals with your wallet's or the chain's approval checker.</li><li>Never paste a seed phrase into any site.</li></ol></div>
   </div>
 </div></section>
-<div class="rule-line"></div>
-
 
 <style>
 .log{list-style:none;margin:0;padding:0;border-top:2px solid var(--pink)}
@@ -223,11 +250,15 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .upd{font:20px Anton,Impact,sans-serif;color:var(--gold)}
 @media(max-width:520px){.log li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
-<section class="band" id="log"><div class="wrap">
+<section class="band page view" data-view="log" id="log" hidden><div class="wrap">
   <div class="head"><h2>Updates</h2><div class="figs"><span>List last updated <span class="upd" id="upd"></span></span></div></div>
   <ul class="log" id="logs"></ul>
-  <p class="foot">Independent, non-commercial player-safety project. Not affiliated with Rockstar Games or Take-Two Interactive; the sunset artwork is our own. We don't host or link to leaked files. This page has no trackers and the checker runs in your browser. Sources are the security teams credited on each entry plus our own checks of public malware records.</p>
 </div></section>
+
+<section class="band cta-band" id="cta" hidden><div class="wrap"><p><strong>Got a GTA VI download?</strong> Check it before you run it.</p><a class="btn" href="#check">Check a link</a></div></section>
+<footer class="site-foot"><div class="wrap">
+  <p class="foot">Independent, non-commercial player-safety project. Not affiliated with Rockstar Games or Take-Two Interactive; the sunset artwork is our own. We don't host or link to leaked files. This page has no trackers and the checker runs in your browser. Sources are the security teams credited on each entry plus our own checks of public malware records.</p>
+</div></footer>
 
 <script>
 {
@@ -295,9 +326,23 @@ function check(raw){
 $('#form').addEventListener('submit',e=>{e.preventDefault();if(D)check($('#q').value)});
 document.querySelectorAll('[data-eg]').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.dataset.eg;if(D)check(b.dataset.eg)}));
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));if(D)render()}));
+const VIEWS=['check','list','groups','help','log'];
+const TITLES={check:'GTA VI Lure Watch',list:'Fake list',groups:'Gangs',help:'Ran one already?',log:'Updates'};
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const v=VIEWS.includes(h)?h:(h.startsWith('gang-')?'groups':'check');
+  document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
+  document.querySelectorAll('.top .nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#cta').hidden=v==='check';
+  document.title=v==='check'?TITLES.check:TITLES[v]+' · GTA VI Lure Watch';
+  if(D&&v==='groups')drawTime();
+  const t=h.startsWith('gang-')?document.getElementById(h):null;
+  requestAnimationFrame(()=>{if(t)t.scrollIntoView({block:'start'});else window.scrollTo(0,0)});
+}
+addEventListener('hashchange',route);route();
 const ro=new ResizeObserver(()=>{if(D)drawTime()});ro.observe($('#time'));
 
-fetch('lures.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;render();if($('#q').value)check($('#q').value)}).catch(()=>{$('#rows').innerHTML='<tr><td colspan="7" class="empty">The list could not be loaded. Reload the page to try again.</td></tr>'});
+fetch('lures.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;render();$('#goList').textContent=`All ${D.lures.length} fake sites and files we have flagged`;if(location.hash.startsWith('#gang-'))route();if($('#q').value)check($('#q').value)}).catch(()=>{$('#rows').innerHTML='<tr><td colspan="7" class="empty">The list could not be loaded. Reload the page to try again.</td></tr>'});
 }
 </script>
 </body>
