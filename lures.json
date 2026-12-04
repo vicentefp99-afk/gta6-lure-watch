@@ -1,0 +1,902 @@
+{
+ "updated": "2026-12-04T13:45:00+01:00",
+ "official": {
+  "released": "2026-11-19",
+  "platforms": "PlayStation 5 and Xbox Series X|S",
+  "pc": "No PC version has been released or dated. Rockstar has only said one will come later.",
+  "mobile": "There is no mobile version, no demo and no beta."
+ },
+ "sources": {
+  "netcraft": {
+   "name": "Netcraft",
+   "url": "https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release"
+  },
+  "orlof": {
+   "name": "Cyber Intelligence Insights",
+   "url": "https://intelinsights.substack.com/p/behind-the-leak"
+  },
+  "mbdemo": {
+   "name": "Malwarebytes",
+   "url": "https://www.malwarebytes.com/blog/news/2026/08/fake-gta-6-extended-look-and-demo-sites-deliver-an-infostealer"
+  },
+  "mbdrain": {
+   "name": "Malwarebytes",
+   "url": "https://www.malwarebytes.com/blog/news/2026/09/fake-gta-6-leaked-copy-drains-your-crypto-wallet"
+  },
+  "huntress": {
+   "name": "Huntress",
+   "url": "https://www.huntress.com/blog/fake-gta6-download-malware-analysis"
+  },
+  "cynet": {
+   "name": "Cynet",
+   "url": "https://www.cynet.com/blog/download-gta6-for-free-inside-the-malware-trap/"
+  },
+  "vecert": {
+   "name": "VECERT Foundation",
+   "url": "https://blog.vecertfoundation.org/news/cyberleek-malware-campaign-355-domains-fake-gta6-pc-launchers"
+  },
+  "bitdefender": {
+   "name": "Bitdefender",
+   "url": "https://bitdefender.com/en-us/blog/labs/fake-gta-vi-pc-client-malware-clickfix"
+  },
+  "eset": {
+   "name": "ESET",
+   "url": "https://www.welivesecurity.com/en/cybersecurity/gta-vi-isnt-out-yet-scams-full-swing/"
+  },
+  "watch": {
+   "name": "Lure Watch analysis",
+   "url": ""
+  }
+ },
+ "gangs": [
+  {
+   "id": "A",
+   "name": "Cyberleek Launcher",
+   "since": "2026-08-21",
+   "how": "Sites using the CyberLeek name offer a free launcher for the leaked build, then ask for $100 in crypto to unlock it.",
+   "payload": "remote",
+   "payloadText": "A remote-control program (ScreenConnect) that lets the operator into your PC.",
+   "evidence": "Every launcher copy connects to the same remote-control server (gg.noktaarts[.]com, port 8041) and account (e934a059a3e150c6). That server was live on 13 August, five days before the first leak clip, so it is older infrastructure with a new label. The three wallets for the $100 unlock had received nothing as of 4 December.",
+   "check": "verified",
+   "sources": [
+    "netcraft",
+    "orlof",
+    "watch"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Fake demo sites",
+   "since": "2026-08-18",
+   "how": "Copies of Rockstar's Extended Look page with a fake Play Now button, pushed in search results.",
+   "payload": "stealer",
+   "payloadText": "Vidar, which steals saved passwords, cookies and logged-in sessions.",
+   "evidence": "One certificate covers all four domains, so one operator set them up together. They appeared on the day the first leak clips came out. The installer is flagged by 51 of 68 engines. Three of them still point to the same server in Hungary.",
+   "check": "verified",
+   "sources": [
+    "mbdemo",
+    "watch"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Russian-language disk image",
+   "since": "2026-08-29",
+   "how": "Disk images over 100 GB, mostly empty padding, on torrents, forums and social posts.",
+   "payload": "wiper",
+   "payloadText": "Several remote-control tools (njRAT, DCRat), a password stealer, and Chaos, which destroys files instead of holding them for ransom.",
+   "evidence": "The installer is flagged by 60 of 70 engines. The tools inside date from 2022 and 2023, so they are old malware repackaged for the GTA VI moment.",
+   "check": "verified",
+   "sources": [
+    "huntress",
+    "watch"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "gta6cyberleek site",
+   "since": "2026-09-08",
+   "how": "A Rockstar-looking page offering a free download of GTAVI.exe.",
+   "payload": "stealer",
+   "payloadText": "PureLogs, a password and session stealer, which fetches a second stage from GitHub.",
+   "evidence": "GTAVI.exe is flagged by 37 of 67 engines and padded to about 81 MB to look like a game.",
+   "check": "verified",
+   "sources": [
+    "netcraft",
+    "watch"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Colab download hub",
+   "since": "2026-11-11",
+   "how": "A Google Colab notebook links to a download page with fake Virus free and Verified badges.",
+   "payload": "stealer",
+   "payloadText": "WARDEN, a stealer for passwords, Steam and Roblox accounts and crypto wallets.",
+   "evidence": "The executable is flagged by 54 of 70 engines.",
+   "check": "verified",
+   "sources": [
+    "cynet",
+    "watch"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Fake PC launcher network",
+   "since": "2026-08-26",
+   "how": "Hundreds of CyberLeek-named domains advertise a Windows port, with search markup to rank well.",
+   "payload": "none",
+   "payloadText": "No working malware found yet. The fallback installer we examined is 268 KB of filler text, not a program.",
+   "evidence": "VECERT counted more than 355 domains. The download link rotates, so a real payload may still be served through it. Treat every download from these sites as unsafe.",
+   "check": "verified",
+   "sources": [
+    "vecert",
+    "watch"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "GTA6Cloud",
+   "since": "2026-11-15",
+   "how": "A fake app to stream the console game to a PC. It asks you to paste a command into Windows Run (Win+R).",
+   "payload": "stealer",
+   "payloadText": "A password, session and crypto stealer.",
+   "evidence": "Reported by Bitdefender. Hosted with privacy registration on bulletproof hosting. We have not re-checked the sample yet.",
+   "check": "reported",
+   "sources": [
+    "bitdefender"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Wallet drainer",
+   "since": "2026-08-25",
+   "how": "A fan countdown site sells a leaked copy for $50 or 1 SOL and asks you to connect a crypto wallet.",
+   "payload": "drainer",
+   "payloadText": "A wallet drainer that asks you to approve a transfer of nearly everything in the wallet.",
+   "evidence": "Reported by Malwarebytes. The receiving wallet in the page code was last active months before the GTA VI lures, which suggests a reused drainer service.",
+   "check": "reported",
+   "sources": [
+    "mbdrain"
+   ]
+  },
+  {
+   "id": "I",
+   "name": "gta.exe dropper",
+   "since": "2026-12-04",
+   "how": "New today. Where it is being spread is not known yet.",
+   "payload": "remote",
+   "payloadText": "VenomRAT / AsyncRAT, which gives the operator remote control of your PC.",
+   "evidence": "gta.exe (44 of 68 engines) drops gta6.exe (52 of 69) into the Temp folder. Under investigation.",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "\"VICE\" ZIP stealer",
+   "since": "2026-11-15",
+   "how": "A polished download page in 13 languages offers a 112 GB pirated PC copy, claims 0 threats on VirusTotal and tells you to whitelist the crack in your antivirus.",
+   "payload": "stealer",
+   "payloadText": "A 21 MB ZIP holding a packed Windows program that engines label a password stealer.",
+   "evidence": "The ZIP we pulled has the exact hash the page itself displays. 16 of 68 engines flag it, so the \"0 threats\" claim is false. It was built on 1 Dec 2026.",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ]
+  }
+ ],
+ "lures": [
+  {
+   "type": "site",
+   "value": "cyberleek.click",
+   "lure": "Cyberleek Launcher, then a $100 crypto unlock",
+   "verdict": "malware",
+   "gang": "A",
+   "first": "2026-08-22",
+   "check": "verified",
+   "sources": [
+    "netcraft",
+    "orlof"
+   ],
+   "status": "offline",
+   "statusNote": "Parked by its registrar",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "cyberleek.info",
+   "lure": "Download server for the Cyberleek Launcher",
+   "verdict": "malware",
+   "gang": "A",
+   "first": "2026-08-21",
+   "check": "verified",
+   "sources": [
+    "orlof"
+   ],
+   "status": "offline",
+   "statusNote": "Parked by its registrar",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gg.noktaarts.com",
+   "lure": "Remote-control server behind the Cyberleek Launcher",
+   "verdict": "malware",
+   "gang": "A",
+   "first": "2026-08-13",
+   "check": "verified",
+   "sources": [
+    "orlof",
+    "watch"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6demo.asia",
+   "lure": "Fake GTA VI demo, Play Now button",
+   "verdict": "malware",
+   "gang": "B",
+   "first": "2026-08-18",
+   "check": "verified",
+   "sources": [
+    "mbdemo"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6demo.eu",
+   "lure": "Fake GTA VI demo, Play Now button",
+   "verdict": "malware",
+   "gang": "B",
+   "first": "2026-08-18",
+   "check": "verified",
+   "sources": [
+    "mbdemo"
+   ],
+   "status": "offline",
+   "statusNote": "Domain no longer exists",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6demo.us",
+   "lure": "Fake GTA VI demo, Play Now button",
+   "verdict": "malware",
+   "gang": "B",
+   "first": "2026-08-18",
+   "check": "verified",
+   "sources": [
+    "mbdemo"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "rockstar-gta-6.com",
+   "lure": "Fake Rockstar demo page",
+   "verdict": "malware",
+   "gang": "B",
+   "first": "2026-08-18",
+   "check": "verified",
+   "sources": [
+    "mbdemo"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6cyberleek.com",
+   "lure": "Free GTA VI download (GTAVI.exe)",
+   "verdict": "malware",
+   "gang": "D",
+   "first": "2026-09-08",
+   "check": "verified",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "offline",
+   "statusNote": "Server down",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "uroker.casa",
+   "lure": "Stealer server behind the Colab download hub",
+   "verdict": "malware",
+   "gang": "E",
+   "first": "2026-11-10",
+   "check": "reported",
+   "sources": [
+    "cynet"
+   ],
+   "status": "offline",
+   "statusNote": "Domain no longer resolves",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "cyberleekland.com",
+   "lure": "Windows port of GTA VI, ZIP download",
+   "verdict": "fake",
+   "gang": "F",
+   "first": "2026-11-10",
+   "check": "verified",
+   "sources": [
+    "vecert"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "api.cyberleek.link",
+   "lure": "Part of the fake PC launcher network",
+   "verdict": "fake",
+   "gang": "F",
+   "first": "2026-08-26",
+   "check": "reported",
+   "sources": [
+    "vecert"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6cloud.nexus",
+   "lure": "Stream GTA VI to your PC, paste a command into Win+R",
+   "verdict": "malware",
+   "gang": "G",
+   "first": "2026-11-15",
+   "check": "reported",
+   "sources": [
+    "bitdefender"
+   ],
+   "status": "offline",
+   "statusNote": "Domain no longer points anywhere",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "centrodigestionedellarapina.life",
+   "lure": "Wallet drainer behind a leaked-copy offer",
+   "verdict": "scam",
+   "gang": "H",
+   "first": "2026-09-01",
+   "check": "reported",
+   "sources": [
+    "mbdrain"
+   ],
+   "status": "offline",
+   "statusNote": "Server down",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "dasunerforschtelandamendederwelt.sbs",
+   "lure": "Wallet drainer behind a leaked-copy offer",
+   "verdict": "scam",
+   "gang": "H",
+   "first": "2026-09-01",
+   "check": "reported",
+   "sources": [
+    "mbdrain"
+   ],
+   "status": "offline",
+   "statusNote": "Server down",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "cyberleek.world",
+   "lure": "Sells demos or the full game for crypto",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "offline",
+   "statusNote": "Page removed",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "cyberleek.cfd",
+   "lure": "Sells demos or the full game for crypto",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "cyberleek.my",
+   "lure": "Early game build for 50 USDT or Bitcoin",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6.exposed",
+   "lure": "A $199 key for any platform, crypto only",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "offline",
+   "statusNote": "Server down",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6underground.com",
+   "lure": "Pre-release program, 2.4 GB pre-release-access.exe",
+   "verdict": "watch",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "offline",
+   "statusNote": "Suspended by its registrar",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "rockstargamesprevenda.store",
+   "lure": "Fake Brazilian pre-sale store with PIX checkout",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "offline",
+   "statusNote": "Server down",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "rockstargamesoficialbr.shop",
+   "lure": "Fake Brazilian pre-sale store with PIX checkout",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "offline",
+   "statusNote": "Suspended by its registrar",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6thapk.com",
+   "lure": "GTA VI APK for Android (does not exist), hosted on GitHub",
+   "verdict": "fake",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "verified",
+   "sources": [
+    "netcraft",
+    "watch"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6world.live",
+   "lure": "PC, iOS and Android versions behind a human verification wall",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "mygta6.icu",
+   "lure": "Free game keys behind surveys and offers",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6keycodes.com",
+   "lure": "Free pre-order codes with a countdown",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6bonuses.com",
+   "lure": "Free GTA$ behind offers",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-03",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6download.club",
+   "lure": "112 GB pirated PC version as a ZIP, \"0 threats on VirusTotal\"",
+   "verdict": "malware",
+   "gang": "J",
+   "first": "2026-11-15",
+   "check": "verified",
+   "sources": [
+    "netcraft",
+    "watch"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6downloadforpc.com",
+   "lure": "Cracked GTA VI for Windows; the small print calls it a prank, it is an ad farm",
+   "verdict": "watch",
+   "gang": "",
+   "first": "2026-11-18",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6free.net",
+   "lure": "Free downloads",
+   "verdict": "watch",
+   "gang": "",
+   "first": "2026-11-10",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "offline",
+   "statusNote": "Suspended by its registrar",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "gta6generator.site",
+   "lure": "GTA 6 money generator",
+   "verdict": "scam",
+   "gang": "",
+   "first": "2026-11-14",
+   "check": "reported",
+   "sources": [
+    "netcraft"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04",
+   "reported": "2026-12-04"
+  },
+  {
+   "type": "file",
+   "value": "CyberLeek Luncher Open.msi",
+   "sha256": "398884e64e18976af9933233898b5398b9102f9af4045b1e5231bab7c92aadcd",
+   "lure": "Cyberleek Launcher installer",
+   "verdict": "malware",
+   "gang": "A",
+   "first": "2026-08-21",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "det": "23/63"
+  },
+  {
+   "type": "file",
+   "value": "CyberLeekLuncherOpen.zip",
+   "sha256": "9264837d2826e63b1683d1077705b4b71b27c40385655008dce44ab2ff5c4d18",
+   "lure": "Cyberleek Launcher download",
+   "verdict": "malware",
+   "gang": "A",
+   "first": "2026-08-25",
+   "check": "verified",
+   "sources": [
+    "netcraft",
+    "orlof"
+   ],
+   "det": "20/73"
+  },
+  {
+   "type": "file",
+   "value": "CyberLeekLuncher (4).zip",
+   "sha256": "d0f4c31f6db7dad5bb305108ebce66e785518a81dc1741ad04951ed0ccd905f5",
+   "lure": "Cyberleek Launcher download",
+   "verdict": "malware",
+   "gang": "A",
+   "first": "2026-08-21",
+   "check": "verified",
+   "sources": [
+    "orlof"
+   ],
+   "det": "9/76"
+  },
+  {
+   "type": "file",
+   "value": "out_live_v3.exe",
+   "sha256": "5584199ef87402d74eef30978c51438b791c2d2a3e0b4f761335bc23170080f4",
+   "lure": "Talks to the Cyberleek Launcher's remote-control server",
+   "verdict": "malware",
+   "gang": "A",
+   "first": "2026-08-25",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "det": "24/76"
+  },
+  {
+   "type": "file",
+   "value": "gta6_installer.exe",
+   "sha256": "a8f19d598e6a49d8510d73d41fc445246755ed321c2f76985a463a9fef537eb0",
+   "lure": "Fake demo installer, 1.1 MB",
+   "verdict": "malware",
+   "gang": "B",
+   "first": "2026-08-19",
+   "check": "verified",
+   "sources": [
+    "mbdemo"
+   ],
+   "det": "51/68"
+  },
+  {
+   "type": "file",
+   "value": "gta6 installer.exe",
+   "sha256": "f2a06bbfcfa3a06b9016c1f43c02b8d1f9216ef80fd29d99a519e03b4a444b92",
+   "lure": "Installer inside the padded disk image",
+   "verdict": "malware",
+   "gang": "C",
+   "first": "2026-08-29",
+   "check": "verified",
+   "sources": [
+    "huntress"
+   ],
+   "det": "60/70"
+  },
+  {
+   "type": "file",
+   "value": "GTAVI.exe",
+   "sha256": "dd375b3cfc4dfbbfa7530e2b2e0dde9c249e4d6ee0b7b50bd2c62a28f5d50e77",
+   "lure": "Free GTA VI download, about 81 MB",
+   "verdict": "malware",
+   "gang": "D",
+   "first": "2026-09-10",
+   "check": "verified",
+   "sources": [
+    "netcraft"
+   ],
+   "det": "37/67"
+  },
+  {
+   "type": "file",
+   "value": "gta_6_exe_file_download.exe",
+   "sha256": "6444a4e18c9ca99b5516e5365baac88bf4d62182e3630451b202c9bfb4ccbc0b",
+   "lure": "Inside Gta_6_Exe_File_Download.zip, also seen as Eglar-desktop.exe",
+   "verdict": "malware",
+   "gang": "E",
+   "first": "2026-11-11",
+   "check": "verified",
+   "sources": [
+    "cynet"
+   ],
+   "det": "54/70"
+  },
+  {
+   "type": "file",
+   "value": "GTA6-Launcher-Setup.exe",
+   "sha256": "71c1cb6ecf7ecdd455b93c70a1a92669828c264cb10046ea5fc42fe53db2086d",
+   "lure": "Inside GTA6Launcher Cyberleek.zip. 268 KB of filler text, not a program",
+   "verdict": "fake",
+   "gang": "F",
+   "first": "2026-11-20",
+   "check": "verified",
+   "sources": [
+    "vecert",
+    "watch"
+   ],
+   "det": "0/60"
+  },
+  {
+   "type": "file",
+   "value": "GTA6Cloud.exe",
+   "sha256": "",
+   "lure": "Fake streaming client from GTA6Cloud.zip",
+   "verdict": "malware",
+   "gang": "G",
+   "first": "2026-11-20",
+   "check": "reported",
+   "sources": [
+    "bitdefender"
+   ]
+  },
+  {
+   "type": "file",
+   "value": "gta.exe",
+   "sha256": "3f33bb59b56a38f0f8e646eb8815bbe56019b3e83d10873a09250de05f3d020a",
+   "lure": "New: drops a remote-control trojan as gta6.exe",
+   "verdict": "malware",
+   "gang": "I",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "det": "44/68"
+  },
+  {
+   "type": "file",
+   "value": "gta6.exe",
+   "sha256": "01aaf39ff5b849aeadb3357ee74d9862531ee883ff81df91224149b65994af8f",
+   "lure": "New: VenomRAT / AsyncRAT dropped by gta.exe",
+   "verdict": "malware",
+   "gang": "I",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "det": "52/69"
+  },
+  {
+   "type": "file",
+   "value": "gta6.exe",
+   "sha256": "b176e6a79ac2dc5cdab964acf9bbe7394f3a2b0e71ac974c35a66047681852c9",
+   "lure": "New: small 8.5 KB trojan dropper, family not yet known",
+   "verdict": "malware",
+   "gang": "",
+   "first": "2026-12-04",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "det": "36/70"
+  },
+  {
+   "type": "file",
+   "value": "GTA6_ZIP_1.0.0.4.zip",
+   "lure": "The download from gta6download.club: 21 MB, not 112 GB, with a packed Windows program inside",
+   "verdict": "malware",
+   "gang": "J",
+   "first": "2026-12-03",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "sha256": "3d2e53ab0b8e42ab75205ca2c1e51dc7dba34dcc3a7538d5f443c1fa9e215499",
+   "det": "16/68"
+  },
+  {
+   "type": "file",
+   "value": "GTA.VI.8.0.9.Beta.by.Gta6Apks.com.apk",
+   "lure": "The APK behind gta6thapk.com: an old ad-filled fake game (com.gta6.apkrate) renamed for GTA VI",
+   "verdict": "fake",
+   "gang": "",
+   "first": "2024-03-28",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "sha256": "0c50f17b9d31fd392353b737b2d2ed2f34c7340a0d80810f1bcc3b03cecc1f3e",
+   "det": "1/68"
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-04",
+   "text": "Takedown requests sent to Netcraft for the 8 live sites, the stealer download, the GitHub-hosted fake APK and 7 dormant malware domains (17 web addresses). Netcraft passes them to the hosts and registrars and to browser block lists."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Status check of all 30 flagged sites: 14 are already offline (parked or suspended by their registrar, or the server is dead), 7 still have a domain but no server answering, and 9 are still live. Takedown reports for the live ones are next."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "New gang J: gta6download.club promises a 112 GB pirated copy and \"0 threats on VirusTotal\". The real file is a 21 MB ZIP flagged by 16 of 68 engines as a password stealer."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "gta6thapk.com's \"GTA VI APK\" is an ad-filled fake game first seen in March 2024 under other names, now hosted on GitHub and renamed for GTA VI."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Watch launched with 9 groups and 43 flagged sites and files. Two new files flagged today: gta.exe, which drops a remote-control trojan, and a small gta6.exe dropper."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "The fake PC launcher network (more than 355 domains) has no working malware so far: the fallback installer is filler text. The download link rotates, so treat it as unsafe."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "The Cyberleek Launcher's remote-control server was live five days before the first leak clip. Its unlock wallets show no payments."
+  }
+ ]
+}
