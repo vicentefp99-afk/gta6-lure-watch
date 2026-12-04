@@ -190,8 +190,8 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
     <div class="figs" id="figs"></div>
   </div>
   <div class="tools" role="group" aria-label="Filter">
-    <button class="chip" data-f="all" aria-pressed="true">All</button>
-    <button class="chip" data-f="live" aria-pressed="false">Still live</button>
+    <button class="chip" data-f="live" aria-pressed="true">Still live</button>
+    <button class="chip" data-f="all" aria-pressed="false">All</button>
     <button class="chip" data-f="malware" aria-pressed="false">Malware</button>
     <button class="chip" data-f="scam" aria-pressed="false">Scam</button>
     <button class="chip" data-f="fake" aria-pressed="false">Fake, no malware found</button>
@@ -203,13 +203,36 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 </div></section>
 
 <style>
-.time{position:relative;height:120px;margin:8px 0 30px;border-bottom:2px solid var(--teal)}
-.tick{position:absolute;bottom:-22px;font-size:12px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
-.ev{position:absolute;top:0;bottom:0;border-left:2px dashed #8f7fb0}
-.ev span{position:absolute;top:0;left:4px;font-size:12px;color:var(--mute);white-space:nowrap}
-.ev:nth-child(3) span{top:16px}
-.dot{position:absolute;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--red);color:#fff;font:14px/28px Anton,Impact,sans-serif;text-align:center;border:2px solid var(--bg);text-decoration:none;box-shadow:0 0 10px #ff2e4d88}
-.dot.scam{background:var(--scam);color:#1a0a1f;box-shadow:0 0 10px #ff8c4288}.dot.fake{background:var(--fake);box-shadow:none}
+.tl{margin:6px 0 34px;border:1px solid var(--line);border-radius:12px;background:#170b2e;padding:14px 16px 10px}
+.tl-top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.tl-top h3{font:600 15px Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.tl-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+.tl-key span{display:inline-flex;align-items:center;gap:6px}
+.tl-grid{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr) 128px 92px;column-gap:14px}
+.tl-row{display:contents}
+.tl-row>div{min-height:32px;display:flex;align-items:center;border-top:1px solid #2c1d4c;font-size:13px}
+.tl-row>.hd{border-top:0;min-height:26px;font-size:11px;color:#9d8cbf;text-transform:uppercase;letter-spacing:.06em}
+.tl-name a{color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-name a:hover,.tl-name a:focus-visible{color:var(--gold)}
+.tl-name code{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#b9a8d9;margin-right:8px}
+.tl-track{position:relative}
+.tl-track .gl{position:absolute;top:0;bottom:0;border-left:1px solid #2c1d4c}
+.tl-track .evl{position:absolute;top:0;bottom:0;border-left:1px dashed #6d5a96}
+.tl-track .span{position:absolute;top:50%;height:2px;margin-top:-1px;background:#5c4a82;border-radius:2px}
+.tl-track .first{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--pink);transform:rotate(45deg);border-radius:1px}
+.tl-axis{position:relative;height:26px}
+.tl-axis .m{position:absolute;bottom:4px;transform:translateX(-50%);font-size:11px;color:#9d8cbf}
+.tl-axis .e{position:absolute;top:2px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;border:1px solid #6d5a96;background:#170b2e;color:var(--mute);font:600 10px/14px Inter,system-ui,sans-serif;text-align:center}
+.tl-pay{color:var(--mute)}
+.st2{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;white-space:nowrap}
+.st2 i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.st2.live{color:#ff6b80}.st2.live i{background:var(--red);box-shadow:0 0 6px var(--red)}
+.st2.dormant{color:var(--mute)}.st2.dormant i{border:1.5px solid var(--mute)}
+.st2.down{color:#8a7aa8}.st2.down i{background:#5c4a82}
+.st2.files{color:var(--mute)}.st2.files i{border-radius:2px;border:1.5px dashed var(--mute)}
+.tl-foot{margin-top:10px;font-size:12px;color:#9d8cbf;display:flex;flex-wrap:wrap;gap:4px 16px}
+.tl-foot b{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #6d5a96;text-align:center;font:600 10px/14px Inter,system-ui,sans-serif;color:var(--mute);margin-right:4px}
+@media(max-width:760px){.tl-grid{display:block}.tl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'nm st' 'trk trk';column-gap:10px;border-top:1px solid #2c1d4c;padding-top:4px}.tl-row>div{border-top:0;min-height:24px}.tl-row .tl-name{grid-area:nm}.tl-row .tl-st{grid-area:st}.tl-row .tl-track{grid-area:trk;min-height:18px;margin-bottom:6px}.tl-row .tl-pay,.tl-hdr .pay,.tl-hdr .nm,.tl-hdr .sth{display:none}.tl-hdr{grid-template-areas:'trk trk';border-top:0;padding-top:0}.tl-hdr .trk{grid-area:trk}.tl-key{font-size:11px}}
 .gangs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
 .gang{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
 .gang h3{font-size:24px;display:flex;gap:10px;align-items:center;letter-spacing:.02em}
@@ -219,12 +242,12 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .gang .code{margin:4px 0 0;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);letter-spacing:.04em}
 .gang .vt{margin-top:12px}.gang .vt a{font-weight:600;font-size:14px}
 .lead{max-width:70ch;margin:0 0 18px;color:var(--mute)}
-@media(max-width:600px){.ev span{display:none}}
+
 </style>
 <section class="band page view" data-view="groups" id="groups" hidden><div class="wrap">
   <div class="head"><h2 id="gangsTitle">Different gangs, one stolen name</h2></div>
   <p class="lead">These groups share no servers, malware or payment accounts. They borrowed the CyberLeek name and the GTA VI moment, and none of them is linked to the person who leaked the game. Dates show when each one first appeared.</p>
-  <div class="time" id="time" aria-label="Timeline of when each gang appeared"></div>
+  <div class="tl" id="time" aria-label="Activity timeline: when each gang first appeared and whether its sites are online today"></div>
   <div class="gangs" id="gangs"></div>
 </div></section>
 
@@ -272,7 +295,7 @@ const ST={live:'Live now',offline:'Offline',quiet:'Not answering'};
 const VERD={malware:'Malware',scam:'Scam',fake:'Fake, no malware found',watch:'Not yet analysed'};
 const PAY={remote:'Remote control',stealer:'Password stealer',wiper:'Destroys files',drainer:'Wallet drainer',none:'No payload yet'};
 const OFFICIAL=['rockstargames.com','playstation.com','xbox.com','microsoft.com','take2games.com'];
-let D=null,filter='all';
+let D=null,filter='live';
 const fmt=s=>{if(!s)return'';const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const srcLinks=ids=>(ids||[]).map(id=>{const s=D.sources[id];if(!s)return'';return /^https:\/\//.test(s.url)?`<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a>`:esc(s.name)}).filter(Boolean).join(', ');
 
@@ -280,23 +303,36 @@ function render(){
   const L=D.lures;
   const n=k=>L.filter(x=>x.verdict===k).length;
   $('#figs').innerHTML=`<span><b>${L.length}</b>flagged</span><span><b>${n('malware')}</b>malware</span><span><b>${n('scam')}</b>scams</span><span><b>${D.gangs.length}</b>gangs</span><span><b>${L.filter(x=>x.status==='live').length}</b>still live</span><span><b>${L.filter(x=>x.status==='offline').length}</b>already offline</span>`;
+  document.querySelectorAll('.chip').forEach(c=>{const f=c.dataset.f;if(['malware','scam','fake','watch'].includes(f))c.hidden=!L.some(x=>x.verdict===f)});
   const rows=L.filter(x=>filter==='all'?true:filter==='file'?x.type==='file':filter==='live'?x.status==='live':x.verdict===filter);
-  $('#rows').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Site or file"><span class="ioc">${esc(x.type==='site'?defang(x.value):x.value)}</span>${x.sha256?`<span class="hash ioc">${esc(x.sha256.slice(0,16))}…</span>`:''}${x.status?`<span class="st ${esc(x.status)}">${esc(ST[x.status]||'')}${x.status==='offline'&&x.statusNote?': '+esc(x.statusNote.toLowerCase()):''}</span>`:''}${x.reported&&x.status!=='offline'?`<span class="st">Takedown requested ${esc(fmt(x.reported))}</span>`:''}</td><td data-l="Offers">${esc(x.lure)}</td><td data-l="Verdict"><span class="tag ${esc(x.verdict)}">${esc(VERD[x.verdict]||x.verdict)}</span>${x.det?` <span class="chk">${esc(x.det)} engines</span>`:''}</td><td data-l="Gang">${x.gang?`<a href="#gang-${esc(x.gang)}">LW-${esc(x.gang)}</a>`:'–'}</td><td data-l="First seen" class="nowrap">${esc(fmt(x.first))}</td><td data-l="Checked" class="chk">${x.check==='verified'?'Verified':'Reported'}</td><td data-l="Source" class="src">${srcLinks(x.sources)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Nothing in this view.</td></tr>`;
+  $('#rows').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Site or file"><span class="ioc">${esc(x.type==='site'?defang(x.value):x.value)}</span>${x.sha256?`<span class="hash ioc">${esc(x.sha256.slice(0,16))}…</span>`:''}${x.status?`<span class="st ${esc(x.status)}">${esc(ST[x.status]||'')}${x.status==='offline'&&x.statusNote?': '+esc(x.statusNote.toLowerCase()):''}</span>`:''}${x.reported&&x.status!=='offline'?`<span class="st">Takedown requested ${esc(fmt(x.reported))}</span>`:''}</td><td data-l="Offers">${esc(x.lure)}</td><td data-l="Verdict"><span class="tag ${esc(x.verdict)}">${esc(VERD[x.verdict]||x.verdict)}</span>${x.det?` <span class="chk">${esc(x.det)} engines</span>`:''}</td><td data-l="Gang">${x.gang?`<a href="#gang-${esc(x.gang)}">LW-${esc(x.gang)}</a>`:'–'}</td><td data-l="First seen" class="nowrap">${esc(fmt(x.first))}</td><td data-l="Checked" class="chk">${x.check==='verified'?'Verified':'Reported'}</td><td data-l="Source" class="src">${srcLinks(x.sources)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${filter==='live'?'None of the flagged sites is online right now. Tap All to see the full list.':'Nothing in this view.'}</td></tr>`;
   $('#gangsTitle').innerHTML=`${D.gangs.length} different gangs, <span>one stolen name</span>`;
-  $('#gangs').innerHTML=D.gangs.map(g=>`<article class="gang" id="gang-${esc(g.id)}"><h3><span class="id">${esc(g.id)}</span>${esc(g.nick||g.name)}</h3><p class="code">${esc(g.code||'')}${g.nick?' · '+esc(g.name):''}</p><p class="meta">Since ${esc(fmt(g.since))} · ${esc(PAY[g.payload]||'')} · ${g.check==='verified'?'Verified by us':'Reported, not yet re-checked'}</p><p><strong>How it gets you:</strong> ${esc(g.how)}</p><p><strong>What it installs:</strong> ${esc(g.payloadText)}</p><p><strong>Evidence:</strong> ${esc(g.evidence)}</p><p class="meta">Source: ${srcLinks(g.sources)}</p>${g.vt?`<p class="vt"><a href="${esc(g.vt)}" rel="noopener" target="_blank">All its sites and files on VirusTotal ↗</a></p>`:''}</article>`).join('');
+  $('#gangs').innerHTML=D.gangs.map(g=>`<article class="gang" id="gang-${esc(g.id)}"><h3><span class="id">${esc(g.id)}</span>${esc(g.nick||g.name)}</h3><p class="code">${esc(g.code||'')}${g.nick?' · '+esc(g.name):''}</p><p class="meta"><span class="st2 ${gangStatus(g)}"><i></i>${STG[gangStatus(g)]}</span> · Since ${esc(fmt(g.since))} · ${esc(PAY[g.payload]||'')} · ${g.check==='verified'?'Verified by us':'Reported, not yet re-checked'}</p><p><strong>How it gets you:</strong> ${esc(g.how)}</p><p><strong>What it installs:</strong> ${esc(g.payloadText)}</p><p><strong>Evidence:</strong> ${esc(g.evidence)}</p><p class="meta">Source: ${srcLinks(g.sources)}</p>${g.vt?`<p class="vt"><a href="${esc(g.vt)}" rel="noopener" target="_blank">All its sites and files on VirusTotal ↗</a></p>`:''}</article>`).join('');
   drawTime();
   $('#logs').innerHTML=D.log.map(l=>`<li><time>${esc(fmt(l.date))}</time><span>${esc(l.text)}</span></li>`).join('');
   $('#upd').textContent=new Date(D.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 }
 
+function gangStatus(g){
+  const sites=D.lures.filter(x=>x.type==='site'&&x.gang===g.id);
+  if(sites.some(x=>x.status==='live'))return 'live';
+  if(sites.some(x=>x.status==='quiet'))return 'dormant';
+  return sites.length?'down':'files';
+}
+const STG={live:'Online',dormant:'Dormant',down:'Offline',files:'Files only'};
 function drawTime(){
-  const box=$('#time');const t0=new Date(2026,7,10).getTime(),t1=Math.max(Date.now(),new Date(2026,11,6).getTime());
-  const pos=s=>{const [y,m,d]=s.split('-').map(Number);return ((new Date(y,m-1,d).getTime()-t0)/(t1-t0)*100).toFixed(2)};
-  const evs=[['2026-08-18','Leak clips'],['2026-11-19','Launch, Xbox build leaks'],['2026-11-23','Leaked exe']];
-  const months=[['2026-08-15','Aug'],['2026-09-15','Sep'],['2026-10-15','Oct'],['2026-11-15','Nov'],['2026-12-04','Dec']];
+  const box=$('#time');
+  const t0=new Date(2026,7,1).getTime(),t1=Math.max(Date.now(),new Date(2026,11,10).getTime());
+  const pos=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return Math.max(0,Math.min(100,(new Date(y,m-1,d).getTime()-t0)/(t1-t0)*100)).toFixed(2)};
+  const today=new Date();const tpos=((today.getTime()-t0)/(t1-t0)*100).toFixed(2);
+  const evs=[['2026-08-18','First leak clips'],['2026-11-19','Launch on PS5/Xbox; Xbox build leaks'],['2026-11-23','PC executable leaks']];
+  const months=[['2026-08-01','Aug'],['2026-09-01','Sep'],['2026-10-01','Oct'],['2026-11-01','Nov'],['2026-12-01','Dec']];
   const order=[...D.gangs].sort((a,b)=>a.since<b.since?-1:1);
-  const kind=g=>g.payload==='drainer'?'scam':g.payload==='none'?'fake':'';
-  box.innerHTML=evs.map(([d,l])=>`<div class="ev" style="left:${pos(d)}%"><span>${esc(l)}</span></div>`).join('')+months.map(([d,l])=>`<div class="tick" style="left:${pos(d)}%">${l}</div>`).join('')+order.map((g,i)=>`<a class="dot ${kind(g)}" href="#gang-${esc(g.id)}" title="${esc(g.code||'')} ${esc(g.nick||g.name)}, ${esc(fmt(g.since))}" style="left:${pos(g.since)}%;bottom:${8+(i%3)*30}px">${esc(g.id)}</a>`).join('');
+  const lines=months.map(([d])=>`<span class="gl" style="left:${pos(d)}%"></span>`).join('')+evs.map(([d])=>`<span class="evl" style="left:${pos(d)}%"></span>`).join('');
+  const key=`<div class="tl-key"><span><i style="width:9px;height:9px;background:var(--pink);transform:rotate(45deg);display:inline-block"></i>First seen</span><span><i style="width:18px;height:2px;background:#5c4a82;display:inline-block"></i>Tracked since</span><span class="st2 live"><i></i>Online</span><span class="st2 dormant"><i></i>Dormant</span><span class="st2 down"><i></i>Offline</span><span class="st2 files"><i></i>Files only</span></div>`;
+  let rows=`<div class="tl-row tl-hdr"><div class="hd nm">Gang</div><div class="hd trk tl-axis">${months.map(([d,l])=>`<span class="m" style="left:${pos(d)}%">${l}</span>`).join('')}${evs.map(([d],i)=>`<span class="e" style="left:${pos(d)}%" title="${esc(evs[i][1])}">${i+1}</span>`).join('')}</div><div class="hd pay">Payload</div><div class="hd sth">Status today</div></div>`;
+  rows+=order.map(g=>{const st=gangStatus(g);const x=pos(g.since);return `<div class="tl-row"><div class="tl-name"><a href="#gang-${esc(g.id)}"><code>${esc(g.code||g.id)}</code>${esc(g.nick||g.name)}</a></div><div class="tl-track">${lines}<span class="span" style="left:${x}%;width:${Math.max(0,tpos-x).toFixed(2)}%"></span><span class="first" style="left:${x}%" title="First seen ${esc(fmt(g.since))}"></span></div><div class="tl-pay">${esc(PAY[g.payload]||'')}</div><div class="tl-st"><span class="st2 ${st}"><i></i>${STG[st]}</span></div></div>`}).join('');
+  box.innerHTML=`<div class="tl-top"><h3>Activity timeline</h3>${key}</div><div class="tl-grid">${rows}</div><div class="tl-foot">${evs.map(([d,l],i)=>`<span><b>${i+1}</b>${esc(l)} (${esc(fmt(d))})</span>`).join('')}<span>Status is from today's check of each gang's known sites.</span></div>`;
 }
 
 function norm(raw){return raw.trim().toLowerCase().replace(/\[\.\]/g,'.').replace(/^hxxp/,'http')}
