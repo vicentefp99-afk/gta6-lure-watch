@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:20:00+01:00",
+ "updated": "2026-12-04T17:50:00+01:00",
  "official": {
   "released": "2026-11-19",
   "platforms": "PlayStation 5 and Xbox Series X|S",
@@ -65,7 +65,8 @@
    ],
    "code": "LW-A",
    "nick": "Unlock Fee",
-   "vt": "https://www.virustotal.com/gui/collection/22626be3578cbb3dad74c744cb543fe53caf89cc391ebc15f634899a09cd9879"
+   "vt": "https://www.virustotal.com/gui/collection/22626be3578cbb3dad74c744cb543fe53caf89cc391ebc15f634899a09cd9879",
+   "slug": "unlock-fee"
   },
   {
    "id": "B",
@@ -82,7 +83,8 @@
    ],
    "code": "LW-B",
    "nick": "Fake Demo Crew",
-   "vt": "https://www.virustotal.com/gui/collection/f3749a96de12d5dc1b267aa7d6dadab74110394caece2af45b6667da4ec2a700"
+   "vt": "https://www.virustotal.com/gui/collection/f3749a96de12d5dc1b267aa7d6dadab74110394caece2af45b6667da4ec2a700",
+   "slug": "fake-demo-crew"
   },
   {
    "id": "C",
@@ -99,7 +101,8 @@
    ],
    "code": "LW-C",
    "nick": "ISO Wrecker",
-   "vt": "https://www.virustotal.com/gui/collection/e6c7db45ae49785f2eae68517ddf2d13aef907c53bc269f2a775287c93982e5d"
+   "vt": "https://www.virustotal.com/gui/collection/e6c7db45ae49785f2eae68517ddf2d13aef907c53bc269f2a775287c93982e5d",
+   "slug": "iso-wrecker"
   },
   {
    "id": "D",
@@ -116,7 +119,8 @@
    ],
    "code": "LW-D",
    "nick": "PureLogs Drop",
-   "vt": "https://www.virustotal.com/gui/collection/d3d0429ad5a1d441229d2069c12913c02d4b75adea1d5ce32954075901a70779"
+   "vt": "https://www.virustotal.com/gui/collection/d3d0429ad5a1d441229d2069c12913c02d4b75adea1d5ce32954075901a70779",
+   "slug": "purelogs-drop"
   },
   {
    "id": "E",
@@ -133,7 +137,8 @@
    ],
    "code": "LW-E",
    "nick": "Colab Warden",
-   "vt": "https://www.virustotal.com/gui/collection/06ad7910f1ad7713aa02bfab14b5b3716df0df90b9af308b5610874ab3bd4b01"
+   "vt": "https://www.virustotal.com/gui/collection/06ad7910f1ad7713aa02bfab14b5b3716df0df90b9af308b5610874ab3bd4b01",
+   "slug": "colab-warden"
   },
   {
    "id": "F",
@@ -150,7 +155,8 @@
    ],
    "code": "LW-F",
    "nick": "Empty Launcher",
-   "vt": "https://www.virustotal.com/gui/collection/69e090700592898b54869d59f5352fa9f50fe5d2af45b885fb989f050e52d526"
+   "vt": "https://www.virustotal.com/gui/collection/69e090700592898b54869d59f5352fa9f50fe5d2af45b885fb989f050e52d526",
+   "slug": "empty-launcher"
   },
   {
    "id": "G",
@@ -166,7 +172,8 @@
    ],
    "code": "LW-G",
    "nick": "Cloud Paste",
-   "vt": "https://www.virustotal.com/gui/collection/418399a7f69aef3f045db2ae6773847b4b9c248b84b76d57eed76857418630a0"
+   "vt": "https://www.virustotal.com/gui/collection/418399a7f69aef3f045db2ae6773847b4b9c248b84b76d57eed76857418630a0",
+   "slug": "cloud-paste"
   },
   {
    "id": "H",
@@ -182,7 +189,8 @@
    ],
    "code": "LW-H",
    "nick": "Wallet Drain",
-   "vt": "https://www.virustotal.com/gui/collection/6c66392ed5af4bd97e2d6ae95c784899c6402ea56fe9142378cbb1e3aaa98180"
+   "vt": "https://www.virustotal.com/gui/collection/6c66392ed5af4bd97e2d6ae95c784899c6402ea56fe9142378cbb1e3aaa98180",
+   "slug": "wallet-drain"
   },
   {
    "id": "I",
@@ -198,7 +206,8 @@
    ],
    "code": "LW-I",
    "nick": "Venom Drop",
-   "vt": "https://www.virustotal.com/gui/collection/a6cdcb44bd0c9c49c0dc7163c9f254011774527aad218424937827301ae90718"
+   "vt": "https://www.virustotal.com/gui/collection/a6cdcb44bd0c9c49c0dc7163c9f254011774527aad218424937827301ae90718",
+   "slug": "venom-drop"
   },
   {
    "id": "J",
@@ -214,7 +223,56 @@
    ],
    "code": "LW-J",
    "nick": "VICE Zip",
-   "vt": "https://www.virustotal.com/gui/collection/1e07e9f853c1163e2325e2e2e192d406d056a2d86bfe1964708dc898eb49d27a"
+   "vt": "https://www.virustotal.com/gui/collection/1e07e9f853c1163e2325e2e2e192d406d056a2d86bfe1964708dc898eb49d27a",
+   "slug": "vice-zip"
+  },
+  {
+   "id": "K",
+   "slug": "paste-and-play",
+   "nick": "Paste & Play",
+   "name": "\"Play GTA 6 in your browser\" pages",
+   "since": "2026-11-26",
+   "how": "Pages that promise GTA 6 in your browser. The Play and Download buttons open a fake Cloudflare \"are you human\" check that tells you to press Windows + R, paste and press Enter.",
+   "payload": "unknown",
+   "payloadText": "Pasting runs a hidden program from the gang's server. It sends your PC's name and your user name to them, then runs more code we have not identified yet.",
+   "evidence": "We read the check page in a sandbox: it copies the command to your clipboard by itself. The same kit runs on three sites, and partners get paid for every PC that runs the command. A real website never asks you to paste anything into Windows.",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "vt": ""
+  },
+  {
+   "id": "L",
+   "slug": "hello-gists",
+   "nick": "Hello Gists",
+   "name": "\"GTA 6 PC Download\" pages on GitHub",
+   "since": "2026-11-30",
+   "how": "Pages on GitHub titled \"GTA 6 PC Download\", with a fake screenshot of a PlayStation emulator for PC. The \"FOR WINDOWS\" link bounces through a short link to a 99 MB ZIP on GitLab.",
+   "payload": "unknown",
+   "payloadText": "An installer hidden among junk files. It sets up a hidden script in a folder named to look like part of Windows. What it downloads next is not known yet.",
+   "evidence": "Four GitHub accounts opened on the same day posted the pages within 25 minutes. No antivirus flagged the ZIP when we checked. The same uploader has posted four earlier versions since 19 November.",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "vt": ""
+  },
+  {
+   "id": "M",
+   "slug": "robrub-launcher",
+   "nick": "RobRub Launcher",
+   "name": "\"GTA VI PC LEAK\" launcher on Hugging Face",
+   "since": "2026-11-19",
+   "how": "A page called \"GTA VI PC LEAK\" offers a Windows launcher stored on Hugging Face, a file-sharing site for AI projects, next to fake cheats for other games.",
+   "payload": "stealer",
+   "payloadText": "The launcher downloads a second program from the gang's server. That server has handed out SalatStealer, which steals passwords, crypto wallets and Telegram logins.",
+   "evidence": "VirusTotal had never seen the launcher when we found it; 3 of 70 engines flag it now. The same builder made launchers for other games in the same folder, which was downloaded 423 times.",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "vt": ""
   }
  ],
  "lures": [
@@ -703,7 +761,8 @@
    ],
    "status": "live",
    "statusNote": "Still online",
-   "statusDate": "2026-12-04"
+   "statusDate": "2026-12-04",
+   "gang": "K"
   },
   {
    "type": "site",
@@ -717,7 +776,8 @@
    ],
    "status": "live",
    "statusNote": "Still online",
-   "statusDate": "2026-12-04"
+   "statusDate": "2026-12-04",
+   "gang": "K"
   },
   {
    "type": "site",
@@ -731,7 +791,8 @@
    ],
    "status": "live",
    "statusNote": "Still online",
-   "statusDate": "2026-12-04"
+   "statusDate": "2026-12-04",
+   "gang": "M"
   },
   {
    "type": "site",
@@ -969,7 +1030,8 @@
    "sources": [
     "watch"
    ],
-   "det": "3/70"
+   "det": "3/70",
+   "gang": "M"
   },
   {
    "type": "site",
@@ -983,7 +1045,8 @@
    ],
    "status": "quiet",
    "statusNote": "Domain still active, server not answering",
-   "statusDate": "2026-12-04"
+   "statusDate": "2026-12-04",
+   "gang": "K"
   },
   {
    "type": "site",
@@ -997,7 +1060,8 @@
    ],
    "status": "live",
    "statusNote": "Still online",
-   "statusDate": "2026-12-04"
+   "statusDate": "2026-12-04",
+   "gang": "L"
   },
   {
    "type": "file",
@@ -1010,10 +1074,15 @@
    "sources": [
     "watch"
    ],
-   "det": "0/93"
+   "det": "0/93",
+   "gang": "L"
   }
  ],
  "log": [
+  {
+   "date": "2026-12-04",
+   "text": "The gangs now go by their names, like \"VICE Zip\" or \"Unlock Fee\", instead of codes. Three new gangs joined: Paste & Play (fake \"play in your browser\" pages), Hello Gists (fake download pages on GitHub) and RobRub Launcher (a fake launcher on Hugging Face)."
+  },
   {
    "date": "2026-12-04",
    "text": "Update: the two \"play GTA 6 in your browser\" pages are worse than we first said. Their Play button opens a fake Cloudflare check that tells you to paste a command into Windows. That command installs malware, so we now list them as malware. We also traced the \"GTA 6 PC Download\" pages on GitHub to a hidden download site and a 99 MB ZIP, and added both. Never paste anything a website asks you to paste into Windows Run, PowerShell or Terminal."
