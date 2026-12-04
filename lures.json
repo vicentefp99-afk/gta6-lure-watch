@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T13:45:00+01:00",
+ "updated": "2026-12-04T15:00:00+01:00",
  "official": {
   "released": "2026-11-19",
   "platforms": "PlayStation 5 and Xbox Series X|S",
@@ -62,7 +62,10 @@
     "netcraft",
     "orlof",
     "watch"
-   ]
+   ],
+   "code": "LW-A",
+   "nick": "Unlock Fee",
+   "vt": "https://www.virustotal.com/gui/collection/22626be3578cbb3dad74c744cb543fe53caf89cc391ebc15f634899a09cd9879"
   },
   {
    "id": "B",
@@ -76,7 +79,10 @@
    "sources": [
     "mbdemo",
     "watch"
-   ]
+   ],
+   "code": "LW-B",
+   "nick": "Fake Demo Crew",
+   "vt": "https://www.virustotal.com/gui/collection/f3749a96de12d5dc1b267aa7d6dadab74110394caece2af45b6667da4ec2a700"
   },
   {
    "id": "C",
@@ -90,7 +96,10 @@
    "sources": [
     "huntress",
     "watch"
-   ]
+   ],
+   "code": "LW-C",
+   "nick": "ISO Wrecker",
+   "vt": "https://www.virustotal.com/gui/collection/e6c7db45ae49785f2eae68517ddf2d13aef907c53bc269f2a775287c93982e5d"
   },
   {
    "id": "D",
@@ -104,7 +113,10 @@
    "sources": [
     "netcraft",
     "watch"
-   ]
+   ],
+   "code": "LW-D",
+   "nick": "PureLogs Drop",
+   "vt": "https://www.virustotal.com/gui/collection/d3d0429ad5a1d441229d2069c12913c02d4b75adea1d5ce32954075901a70779"
   },
   {
    "id": "E",
@@ -118,7 +130,10 @@
    "sources": [
     "cynet",
     "watch"
-   ]
+   ],
+   "code": "LW-E",
+   "nick": "Colab Warden",
+   "vt": "https://www.virustotal.com/gui/collection/06ad7910f1ad7713aa02bfab14b5b3716df0df90b9af308b5610874ab3bd4b01"
   },
   {
    "id": "F",
@@ -132,7 +147,10 @@
    "sources": [
     "vecert",
     "watch"
-   ]
+   ],
+   "code": "LW-F",
+   "nick": "Empty Launcher",
+   "vt": "https://www.virustotal.com/gui/collection/69e090700592898b54869d59f5352fa9f50fe5d2af45b885fb989f050e52d526"
   },
   {
    "id": "G",
@@ -145,7 +163,10 @@
    "check": "reported",
    "sources": [
     "bitdefender"
-   ]
+   ],
+   "code": "LW-G",
+   "nick": "Cloud Paste",
+   "vt": "https://www.virustotal.com/gui/collection/418399a7f69aef3f045db2ae6773847b4b9c248b84b76d57eed76857418630a0"
   },
   {
    "id": "H",
@@ -158,7 +179,10 @@
    "check": "reported",
    "sources": [
     "mbdrain"
-   ]
+   ],
+   "code": "LW-H",
+   "nick": "Wallet Drain",
+   "vt": "https://www.virustotal.com/gui/collection/6c66392ed5af4bd97e2d6ae95c784899c6402ea56fe9142378cbb1e3aaa98180"
   },
   {
    "id": "I",
@@ -171,7 +195,10 @@
    "check": "verified",
    "sources": [
     "watch"
-   ]
+   ],
+   "code": "LW-I",
+   "nick": "Venom Drop",
+   "vt": "https://www.virustotal.com/gui/collection/a6cdcb44bd0c9c49c0dc7163c9f254011774527aad218424937827301ae90718"
   },
   {
    "id": "J",
@@ -184,7 +211,10 @@
    "check": "verified",
    "sources": [
     "watch"
-   ]
+   ],
+   "code": "LW-J",
+   "nick": "VICE Zip",
+   "vt": "https://www.virustotal.com/gui/collection/1e07e9f853c1163e2325e2e2e192d406d056a2d86bfe1964708dc898eb49d27a"
   }
  ],
  "lures": [
@@ -870,6 +900,10 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-04",
+   "text": "Every gang now has a name and a code (LW-A to LW-J) and its own public VirusTotal collection with all its sites and files, linked from each gang card."
+  },
   {
    "date": "2026-12-04",
    "text": "Takedown requests sent to Netcraft for the 8 live sites, the stealer download, the GitHub-hosted fake APK and 7 dormant malware domains (17 web addresses). Netcraft passes them to the hosts and registrars and to browser block lists."
