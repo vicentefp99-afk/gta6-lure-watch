@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI fake-leak lures, August to December 2026: ten clusters and how to find the next ones</title>
+<meta name="description" content="Technical write-up by VFP Threat Intel: ten clusters of fake GTA VI leaks, demos, launchers and APKs, their payloads (ScreenConnect, Vidar, PureLogs, WARDEN, VenomRAT/AsyncRAT, njRAT, DCRat, Chaos), indicators and hunting rules.">
+<meta name="author" content="Vicente Fernández Pérez (VFP Threat Intel)">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vicentefp99-afk.github.io/gta6-lure-watch/report.html">
+<style>
+:root{--ink:#1b1d24;--muted:#5b6070;--line:#e3e5ec;--bg:#fff;--soft:#f6f7fa;--accent:#c2185b;--ok:#1e7d4f;--warn:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+header.top{border-bottom:4px solid var(--accent);padding-bottom:18px;margin-bottom:28px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
+.meta{color:var(--muted);font-size:14px}
+h2{font-size:22px;margin:40px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:0 0 8px}
+h3 .code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent)}
+h3 .sub{font-weight:400;color:var(--muted);font-size:15px}
+a{color:#0b57d0}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.cluster{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:16px 0}
+.lead{border-left:4px solid var(--warn)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0 12px}
+dd{min-width:0;overflow-wrap:anywhere}
+.cluster{overflow:hidden}
+dt{color:var(--muted);font-size:14px} dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.ioc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+td.verified{color:var(--ok);font-weight:600} td.reported{color:var(--warn);font-weight:600}
+pre{background:#0f1117;color:#e6e6e6;padding:14px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45}
+.tlp{display:inline-block;border:1px solid var(--ink);padding:0 6px;font-size:12px;font-weight:700;border-radius:3px}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:640px){dl{grid-template-columns:minmax(0,1fr)} h1{font-size:24px} table{display:block;overflow-x:auto} td.ioc{min-width:180px} .cluster{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="kicker">VFP Threat Intel · GTA VI Lure Watch · <span class="tlp">TLP:CLEAR</span></div>
+  <h1>GTA VI fake-leak lures, August to December 2026: ten clusters and how to find the next ones</h1>
+  <div class="meta">Vicente Fernández Pérez (VFP Threat Intel) · Published 4 December 2026 · Player-facing list: <a href="https://vicentefp99-afk.github.io/gta6-lure-watch/">GTA VI Lure Watch</a> · VirusTotal: <a href="https://www.virustotal.com/gui/user/vicentefp1">vicentefp1</a></div>
+</header>
+
+<section class="box">
+<h2 style="border:0;margin-top:0;padding-top:0">Key findings</h2>
+<ul>
+  <li>Grand Theft Auto VI came out on 19 November 2026 for PlayStation 5 and Xbox Series X|S only. There is no PC, mobile or demo version, so every “PC build”, “launcher”, “APK” or “demo” offered to players is fake.</li>
+  <li>We track ten clusters of fake GTA VI leaks (LW-A to LW-J) active since 18 August 2026, with 45 indicators: 28 verified by us on the raw records and 17 reported by named security teams.</li>
+  <li>Payloads are commodity malware aimed at gamers' accounts and wallets: ScreenConnect remote access sold behind a $100 crypto “unlock” fee, Vidar, PureLogs, WARDEN, VenomRAT/AsyncRAT, njRAT and DCRat, and the Chaos wiper.</li>
+  <li>Several lures reuse infrastructure that predates the leaks. The ScreenConnect relay behind LW-A was live five days before the first leak clip, and the LW-C installer bundles tools from 2022 and 2023.</li>
+  <li>New on 4 December: monitoring newly seen domains and chat channels surfaced a cost-per-action “GTA 6 browser” kit with campaign IDs, a Hugging Face dataset hosting a “GTA VI .exe” next to fake game cheats, and several “GTA 6 PC Download” pages posted as GitHub gists from throwaway accounts.</li>
+</ul>
+</section>
+
+<h2>Timeline</h2>
+<table><thead><tr><th>Date (2026)</th><th>Event</th></tr></thead><tbody>
+<tr><td>18 Aug</td><td>First leak clips appear. The fake demo sites of LW-B go up the same day.</td></tr>
+<tr><td>21 Aug onward</td><td>CyberLeek-branded launchers (LW-A) and hundreds of CyberLeek-named sites (LW-F) follow.</td></tr>
+<tr><td>19 Nov</td><td>Official launch on PS5 and Xbox Series X|S. An Xbox build leaks the same day.</td></tr>
+<tr><td>23 Nov</td><td>The leaked build's executable is published. It is an Xbox Series binary and does not run on Windows, but “PC build” lures spike.</td></tr>
+<tr><td>4 Dec</td><td>This report: ten clusters, 28 indicators commented on VirusTotal, two new monitoring feeds.</td></tr>
+</tbody></table>
+
+<h2>Method</h2>
+<ul>
+  <li><b>Hunting:</b> 14 VirusTotal Livehunt rules on new domains, URLs and files that carry the GTA VI name or CyberLeek branding (published below), plus Retrohunt over the past months.</li>
+  <li><b>Monitoring:</b> Google Threat Intelligence Digital Threat Monitoring for newly seen domains, forum posts, chat messages and pastes that pair GTA VI with download, PC build, crack, launcher or APK wording.</li>
+  <li><b>Analysis:</b> raw VirusTotal records (detections, behaviour, relations, certificates), private sandbox runs for unknown files and URLs, and page visits from an isolated browser. We did not run samples on our own machines.</li>
+  <li><b>Standard:</b> an indicator is <b>Verified</b> when we confirmed it on the raw record ourselves, and <b>Reported</b> when it comes from a named security team we credit. Detection counts are “N of M engines”; we do not name engines.</li>
+</ul>
+
+<h2>Clusters at a glance</h2>
+<table><thead><tr><th>Code</th><th>Name</th><th>First seen</th><th>Payload</th><th>Indicators</th><th>VirusTotal</th></tr></thead><tbody>
+<tr><td><a href="#LW-A">LW-A</a></td><td>Unlock Fee</td><td>2026-08-21</td><td>Remote access</td><td>7</td><td><a href="https://www.virustotal.com/gui/collection/22626be3578cbb3dad74c744cb543fe53caf89cc391ebc15f634899a09cd9879">collection</a></td></tr>
+<tr><td><a href="#LW-B">LW-B</a></td><td>Fake Demo Crew</td><td>2026-08-18</td><td>Stealer</td><td>5</td><td><a href="https://www.virustotal.com/gui/collection/f3749a96de12d5dc1b267aa7d6dadab74110394caece2af45b6667da4ec2a700">collection</a></td></tr>
+<tr><td><a href="#LW-C">LW-C</a></td><td>ISO Wrecker</td><td>2026-08-29</td><td>RATs + wiper</td><td>1</td><td><a href="https://www.virustotal.com/gui/collection/e6c7db45ae49785f2eae68517ddf2d13aef907c53bc269f2a775287c93982e5d">collection</a></td></tr>
+<tr><td><a href="#LW-D">LW-D</a></td><td>PureLogs Drop</td><td>2026-09-08</td><td>Stealer</td><td>2</td><td><a href="https://www.virustotal.com/gui/collection/d3d0429ad5a1d441229d2069c12913c02d4b75adea1d5ce32954075901a70779">collection</a></td></tr>
+<tr><td><a href="#LW-E">LW-E</a></td><td>Colab Warden</td><td>2026-11-11</td><td>Stealer</td><td>2</td><td><a href="https://www.virustotal.com/gui/collection/06ad7910f1ad7713aa02bfab14b5b3716df0df90b9af308b5610874ab3bd4b01">collection</a></td></tr>
+<tr><td><a href="#LW-F">LW-F</a></td><td>Empty Launcher</td><td>2026-08-26</td><td>No payload found</td><td>3</td><td><a href="https://www.virustotal.com/gui/collection/69e090700592898b54869d59f5352fa9f50fe5d2af45b885fb989f050e52d526">collection</a></td></tr>
+<tr><td><a href="#LW-G">LW-G</a></td><td>Cloud Paste</td><td>2026-11-15</td><td>Stealer</td><td>2</td><td><a href="https://www.virustotal.com/gui/collection/418399a7f69aef3f045db2ae6773847b4b9c248b84b76d57eed76857418630a0">collection</a></td></tr>
+<tr><td><a href="#LW-H">LW-H</a></td><td>Wallet Drain</td><td>2026-08-25</td><td>Wallet drainer</td><td>2</td><td><a href="https://www.virustotal.com/gui/collection/6c66392ed5af4bd97e2d6ae95c784899c6402ea56fe9142378cbb1e3aaa98180">collection</a></td></tr>
+<tr><td><a href="#LW-I">LW-I</a></td><td>Venom Drop</td><td>2026-12-04</td><td>Remote access</td><td>2</td><td><a href="https://www.virustotal.com/gui/collection/a6cdcb44bd0c9c49c0dc7163c9f254011774527aad218424937827301ae90718">collection</a></td></tr>
+<tr><td><a href="#LW-J">LW-J</a></td><td>VICE Zip</td><td>2026-11-15</td><td>Stealer</td><td>2</td><td><a href="https://www.virustotal.com/gui/collection/1e07e9f853c1163e2325e2e2e192d406d056a2d86bfe1964708dc898eb49d27a">collection</a></td></tr>
+</tbody></table>
+
+<h2>Cluster details</h2>
+
+<section class="cluster" id="LW-A">
+  <h3><span class="code">LW-A</span> “Unlock Fee” <span class="sub">Cyberleek Launcher</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-08-21</dd>
+    <dt>Lure</dt><dd>Sites using the CyberLeek name offer a free launcher for the leaked build, then ask for $100 in crypto to unlock it.</dd>
+    <dt>Payload</dt><dd>A remote-control program (ScreenConnect) that lets the operator into your PC.</dd>
+    <dt>Evidence</dt><dd>Every launcher copy connects to the same remote-control server (gg.noktaarts[.]com, port 8041) and account (e934a059a3e150c6). That server was live on 13 August, five days before the first leak clip, so it is older infrastructure with a new label. The three wallets for the $100 unlock had received nothing as of 4 December.</dd>
+    <dt>Also reported by</dt><dd><a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>, <a href="https://intelinsights.substack.com/p/behind-the-leak">Cyber Intelligence Insights</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/22626be3578cbb3dad74c744cb543fe53caf89cc391ebc15f634899a09cd9879">https://www.virustotal.com/gui/collection/22626be3578cbb3dad74c744cb543fe53caf89cc391ebc15f634899a09cd9879</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">cyberleek[.]click</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">cyberleek[.]info</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">gg[.]noktaarts[.]com</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">398884e64e18976af9933233898b5398b9102f9af4045b1e5231bab7c92aadcd</td><td>CyberLeek Luncher Open.msi</td><td>23/63</td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">9264837d2826e63b1683d1077705b4b71b27c40385655008dce44ab2ff5c4d18</td><td>CyberLeekLuncherOpen.zip</td><td>20/73</td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">d0f4c31f6db7dad5bb305108ebce66e785518a81dc1741ad04951ed0ccd905f5</td><td>CyberLeekLuncher (4).zip</td><td>9/76</td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">5584199ef87402d74eef30978c51438b791c2d2a3e0b4f761335bc23170080f4</td><td>out_live_v3.exe</td><td>24/76</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-B">
+  <h3><span class="code">LW-B</span> “Fake Demo Crew” <span class="sub">Fake demo sites</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-08-18</dd>
+    <dt>Lure</dt><dd>Copies of Rockstar&#x27;s Extended Look page with a fake Play Now button, pushed in search results.</dd>
+    <dt>Payload</dt><dd>Vidar, which steals saved passwords, cookies and logged-in sessions.</dd>
+    <dt>Evidence</dt><dd>One certificate covers all four domains, so one operator set them up together. They appeared on the day the first leak clips came out. The installer is flagged by 51 of 68 engines. Three of them still point to the same server in Hungary.</dd>
+    <dt>Also reported by</dt><dd><a href="https://www.malwarebytes.com/blog/news/2026/08/fake-gta-6-extended-look-and-demo-sites-deliver-an-infostealer">Malwarebytes</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/f3749a96de12d5dc1b267aa7d6dadab74110394caece2af45b6667da4ec2a700">https://www.virustotal.com/gui/collection/f3749a96de12d5dc1b267aa7d6dadab74110394caece2af45b6667da4ec2a700</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">gta6demo[.]asia</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">gta6demo[.]eu</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">gta6demo[.]us</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">rockstar-gta-6[.]com</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">a8f19d598e6a49d8510d73d41fc445246755ed321c2f76985a463a9fef537eb0</td><td>gta6_installer.exe</td><td>51/68</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-C">
+  <h3><span class="code">LW-C</span> “ISO Wrecker” <span class="sub">Russian-language disk image</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-08-29</dd>
+    <dt>Lure</dt><dd>Disk images over 100 GB, mostly empty padding, on torrents, forums and social posts.</dd>
+    <dt>Payload</dt><dd>Several remote-control tools (njRAT, DCRat), a password stealer, and Chaos, which destroys files instead of holding them for ransom.</dd>
+    <dt>Evidence</dt><dd>The installer is flagged by 60 of 70 engines. The tools inside date from 2022 and 2023, so they are old malware repackaged for the GTA VI moment.</dd>
+    <dt>Also reported by</dt><dd><a href="https://www.huntress.com/blog/fake-gta6-download-malware-analysis">Huntress</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/e6c7db45ae49785f2eae68517ddf2d13aef907c53bc269f2a775287c93982e5d">https://www.virustotal.com/gui/collection/e6c7db45ae49785f2eae68517ddf2d13aef907c53bc269f2a775287c93982e5d</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>file</td><td class="ioc">f2a06bbfcfa3a06b9016c1f43c02b8d1f9216ef80fd29d99a519e03b4a444b92</td><td>gta6 installer.exe</td><td>60/70</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-D">
+  <h3><span class="code">LW-D</span> “PureLogs Drop” <span class="sub">gta6cyberleek site</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-09-08</dd>
+    <dt>Lure</dt><dd>A Rockstar-looking page offering a free download of GTAVI.exe.</dd>
+    <dt>Payload</dt><dd>PureLogs, a password and session stealer, which fetches a second stage from GitHub.</dd>
+    <dt>Evidence</dt><dd>GTAVI.exe is flagged by 37 of 67 engines and padded to about 81 MB to look like a game.</dd>
+    <dt>Also reported by</dt><dd><a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/d3d0429ad5a1d441229d2069c12913c02d4b75adea1d5ce32954075901a70779">https://www.virustotal.com/gui/collection/d3d0429ad5a1d441229d2069c12913c02d4b75adea1d5ce32954075901a70779</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">gta6cyberleek[.]com</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">dd375b3cfc4dfbbfa7530e2b2e0dde9c249e4d6ee0b7b50bd2c62a28f5d50e77</td><td>GTAVI.exe</td><td>37/67</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-E">
+  <h3><span class="code">LW-E</span> “Colab Warden” <span class="sub">Colab download hub</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-11-11</dd>
+    <dt>Lure</dt><dd>A Google Colab notebook links to a download page with fake Virus free and Verified badges.</dd>
+    <dt>Payload</dt><dd>WARDEN, a stealer for passwords, Steam and Roblox accounts and crypto wallets.</dd>
+    <dt>Evidence</dt><dd>The executable is flagged by 54 of 70 engines.</dd>
+    <dt>Also reported by</dt><dd><a href="https://www.cynet.com/blog/download-gta6-for-free-inside-the-malware-trap/">Cynet</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/06ad7910f1ad7713aa02bfab14b5b3716df0df90b9af308b5610874ab3bd4b01">https://www.virustotal.com/gui/collection/06ad7910f1ad7713aa02bfab14b5b3716df0df90b9af308b5610874ab3bd4b01</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">uroker[.]casa</td><td></td><td></td><td class="reported">Reported</td></tr>
+<tr><td>file</td><td class="ioc">6444a4e18c9ca99b5516e5365baac88bf4d62182e3630451b202c9bfb4ccbc0b</td><td>gta_6_exe_file_download.exe</td><td>54/70</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-F">
+  <h3><span class="code">LW-F</span> “Empty Launcher” <span class="sub">Fake PC launcher network</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-08-26</dd>
+    <dt>Lure</dt><dd>Hundreds of CyberLeek-named domains advertise a Windows port, with search markup to rank well.</dd>
+    <dt>Payload</dt><dd>No working malware found yet. The fallback installer we examined is 268 KB of filler text, not a program.</dd>
+    <dt>Evidence</dt><dd>VECERT counted more than 355 domains. The download link rotates, so a real payload may still be served through it. Treat every download from these sites as unsafe.</dd>
+    <dt>Also reported by</dt><dd><a href="https://blog.vecertfoundation.org/news/cyberleek-malware-campaign-355-domains-fake-gta6-pc-launchers">VECERT Foundation</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/69e090700592898b54869d59f5352fa9f50fe5d2af45b885fb989f050e52d526">https://www.virustotal.com/gui/collection/69e090700592898b54869d59f5352fa9f50fe5d2af45b885fb989f050e52d526</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">cyberleekland[.]com</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">api[.]cyberleek[.]link</td><td></td><td></td><td class="reported">Reported</td></tr>
+<tr><td>file</td><td class="ioc">71c1cb6ecf7ecdd455b93c70a1a92669828c264cb10046ea5fc42fe53db2086d</td><td>GTA6-Launcher-Setup.exe</td><td>0/60</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-G">
+  <h3><span class="code">LW-G</span> “Cloud Paste” <span class="sub">GTA6Cloud</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-11-15</dd>
+    <dt>Lure</dt><dd>A fake app to stream the console game to a PC. It asks you to paste a command into Windows Run (Win+R).</dd>
+    <dt>Payload</dt><dd>A password, session and crypto stealer.</dd>
+    <dt>Evidence</dt><dd>Reported by Bitdefender. Hosted with privacy registration on bulletproof hosting. We have not re-checked the sample yet.</dd>
+    <dt>Also reported by</dt><dd><a href="https://bitdefender.com/en-us/blog/labs/fake-gta-vi-pc-client-malware-clickfix">Bitdefender</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/418399a7f69aef3f045db2ae6773847b4b9c248b84b76d57eed76857418630a0">https://www.virustotal.com/gui/collection/418399a7f69aef3f045db2ae6773847b4b9c248b84b76d57eed76857418630a0</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">gta6cloud[.]nexus</td><td></td><td></td><td class="reported">Reported</td></tr>
+<tr><td>file</td><td class="ioc">GTA6Cloud[.]exe</td><td>GTA6Cloud.exe</td><td></td><td class="reported">Reported</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-H">
+  <h3><span class="code">LW-H</span> “Wallet Drain” <span class="sub">Wallet drainer</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-08-25</dd>
+    <dt>Lure</dt><dd>A fan countdown site sells a leaked copy for $50 or 1 SOL and asks you to connect a crypto wallet.</dd>
+    <dt>Payload</dt><dd>A wallet drainer that asks you to approve a transfer of nearly everything in the wallet.</dd>
+    <dt>Evidence</dt><dd>Reported by Malwarebytes. The receiving wallet in the page code was last active months before the GTA VI lures, which suggests a reused drainer service.</dd>
+    <dt>Also reported by</dt><dd><a href="https://www.malwarebytes.com/blog/news/2026/09/fake-gta-6-leaked-copy-drains-your-crypto-wallet">Malwarebytes</a></dd>
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/6c66392ed5af4bd97e2d6ae95c784899c6402ea56fe9142378cbb1e3aaa98180">https://www.virustotal.com/gui/collection/6c66392ed5af4bd97e2d6ae95c784899c6402ea56fe9142378cbb1e3aaa98180</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">centrodigestionedellarapina[.]life</td><td></td><td></td><td class="reported">Reported</td></tr>
+<tr><td>domain</td><td class="ioc">dasunerforschtelandamendederwelt[.]sbs</td><td></td><td></td><td class="reported">Reported</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-I">
+  <h3><span class="code">LW-I</span> “Venom Drop” <span class="sub">gta.exe dropper</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-12-04</dd>
+    <dt>Lure</dt><dd>New today. Where it is being spread is not known yet.</dd>
+    <dt>Payload</dt><dd>VenomRAT / AsyncRAT, which gives the operator remote control of your PC.</dd>
+    <dt>Evidence</dt><dd>gta.exe (44 of 68 engines) drops gta6.exe (52 of 69) into the Temp folder. Under investigation.</dd>
+    
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/a6cdcb44bd0c9c49c0dc7163c9f254011774527aad218424937827301ae90718">https://www.virustotal.com/gui/collection/a6cdcb44bd0c9c49c0dc7163c9f254011774527aad218424937827301ae90718</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>file</td><td class="ioc">3f33bb59b56a38f0f8e646eb8815bbe56019b3e83d10873a09250de05f3d020a</td><td>gta.exe</td><td>44/68</td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">01aaf39ff5b849aeadb3357ee74d9862531ee883ff81df91224149b65994af8f</td><td>gta6.exe</td><td>52/69</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster" id="LW-J">
+  <h3><span class="code">LW-J</span> “VICE Zip” <span class="sub">&quot;VICE&quot; ZIP stealer</span></h3>
+  <dl>
+    <dt>First seen</dt><dd>2026-11-15</dd>
+    <dt>Lure</dt><dd>A polished download page in 13 languages offers a 112 GB pirated PC copy, claims 0 threats on VirusTotal and tells you to whitelist the crack in your antivirus.</dd>
+    <dt>Payload</dt><dd>A 21 MB ZIP holding a packed Windows program that engines label a password stealer.</dd>
+    <dt>Evidence</dt><dd>The ZIP we pulled has the exact hash the page itself displays. 16 of 68 engines flag it, so the &quot;0 threats&quot; claim is false. It was built on 1 Dec 2026.</dd>
+    
+    <dt>IoC collection</dt><dd><a href="https://www.virustotal.com/gui/collection/1e07e9f853c1163e2325e2e2e192d406d056a2d86bfe1964708dc898eb49d27a">https://www.virustotal.com/gui/collection/1e07e9f853c1163e2325e2e2e192d406d056a2d86bfe1964708dc898eb49d27a</a></dd>
+  </dl>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>File name</th><th>Detections</th><th>Status</th></tr></thead>
+  <tbody>
+<tr><td>domain</td><td class="ioc">gta6download[.]club</td><td></td><td></td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">3d2e53ab0b8e42ab75205ca2c1e51dc7dba34dcc3a7538d5f443c1fa9e215499</td><td>GTA6_ZIP_1.0.0.4.zip</td><td>16/68</td><td class="verified">Verified</td></tr>
+  </tbody></table>
+</section>
+
+<h2>Other indicators</h2>
+<p>Sites and files we have not tied to a cluster yet.</p>
+<table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>Lure</th><th>Verdict</th><th>Status</th></tr></thead><tbody>
+<tr><td>domain</td><td class="ioc">cyberleek[.]world</td><td>Sells demos or the full game for crypto</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">cyberleek[.]cfd</td><td>Sells demos or the full game for crypto</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">cyberleek[.]my</td><td>Early game build for 50 USDT or Bitcoin</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">gta6[.]exposed</td><td>A $199 key for any platform, crypto only</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">gta6underground[.]com</td><td>&quot;Pre-release program&quot; with a 2.4 GB pre-release-access.exe. 9 of 92 security scanners flag the site; the file itself was never captured</td><td>malware</td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">rockstargamesprevenda[.]store</td><td>Fake Brazilian pre-sale store with PIX checkout</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">rockstargamesoficialbr[.]shop</td><td>Fake Brazilian pre-sale store with PIX checkout</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">gta6thapk[.]com</td><td>GTA VI APK for Android (does not exist), hosted on GitHub</td><td>fake</td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">gta6world[.]live</td><td>PC, iOS and Android versions behind a human verification wall</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">mygta6[.]icu</td><td>Free game keys behind surveys and offers</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">gta6keycodes[.]com</td><td>Free pre-order codes with a countdown</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">gta6bonuses[.]com</td><td>Free GTA$ behind offers</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>domain</td><td class="ioc">gta6downloadforpc[.]com</td><td>&quot;Cracked GTA VI for Windows&quot; page full of ads. Its download buttons lead nowhere and the small print calls it a prank</td><td>fake</td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">gta6free[.]net</td><td>Fake Rockstar store page offering gta6-ultimate.exe. The file was never captured before the registrar suspended the site</td><td>fake</td><td class="verified">Verified</td></tr>
+<tr><td>domain</td><td class="ioc">gta6generator[.]site</td><td>GTA 6 money generator</td><td>scam</td><td class="reported">Reported (<a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a>)</td></tr>
+<tr><td>file</td><td class="ioc">b176e6a79ac2dc5cdab964acf9bbe7394f3a2b0e71ac974c35a66047681852c9</td><td>New: small 8.5 KB trojan dropper, family not yet known</td><td>malware</td><td class="verified">Verified</td></tr>
+<tr><td>file</td><td class="ioc">0c50f17b9d31fd392353b737b2d2ed2f34c7340a0d80810f1bcc3b03cecc1f3e</td><td>The APK behind gta6thapk.com: an old ad-filled fake game (com.gta6.apkrate) renamed for GTA VI</td><td>fake</td><td class="verified">Verified</td></tr>
+</tbody></table>
+
+<h2>New leads from 4 December 2026</h2>
+<p>On 4 December we added Google Threat Intelligence Digital Threat Monitoring to the hunt: newly seen domains, forum posts, chat messages and pastes that pair GTA VI with download, PC build, crack, launcher or APK wording. A first pass over the last 30 days gave about 200 newly seen domains containing &quot;gta6&quot;. Most are fan sites, guides, shops or parked domains. These are the ones that are lures. URLs and files were checked with private sandbox runs before anything was published.</p>
+
+<section class="cluster lead">
+  <h3>&quot;GTA 6 Browser&quot; pay-per-action kit <span class="sub">Verified lure, payload not captured</span></h3>
+  <p>play-gta6[.]top and gta6-playnow[.]click send visitors to /kapcha-gta6/?flow=NN (we saw flows 44 and 47, one with an extra fb= parameter). The page promises GTA 6 in the browser and &quot;the complete leaked PC build&quot; (about 72 GB) behind a &quot;quick security check&quot;. Its canonical address and images point to r.monkey-cpa[.]net, and an HTML comment in Russian explains that the Meta Pixel is taken from the fb= parameter of the partner link.</p><p>That is the shape of a cost-per-action affiliate kit: each traffic buyer gets a flow ID and plugs in their own Facebook ad pixel. A private sandbox run of the page found no file download and no malicious detections, so we list these as scams, not malware.</p><p>In the same period, Russian-language Telegram channels about traffic arbitrage carried ads recruiting &quot;a team earning from selling GTA 6&quot; with promised income of $2,000 a month. We have not linked those ads to this kit and report them only as context.</p>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>Note</th></tr></thead><tbody>
+<tr><td>domain</td><td class="ioc">play-gta6[.]top</td><td>Redirects to /kapcha-gta6/?flow=44&amp;fb=...</td></tr>
+<tr><td>domain</td><td class="ioc">gta6-playnow[.]click</td><td>Redirects to /kapcha-gta6/?flow=47</td></tr>
+<tr><td>domain</td><td class="ioc">r[.]monkey-cpa[.]net</td><td>Template origin in canonical and og:url</td></tr>
+<tr><td>string</td><td class="ioc">GTM-KFBGZNL</td><td>Google Tag Manager ID in the kit</td></tr>
+<tr><td>string</td><td class="ioc">/kapcha-gta6/</td><td>Kit path</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster lead">
+  <h3>&quot;GTA VI PC LEAK&quot; launcher on Hugging Face <span class="sub">Verified lure, behaviour analysis in progress</span></h3>
+  <p>ad-gta6-leak-top.pages[.]dev offers a &quot;GTA VI PC LEAK&quot; Windows launcher. The download is GTA VI .exe from the Hugging Face dataset Dermecozxc/robru, created on 19 November 2026 (launch day) and downloaded 423 times by 4 December. It was unknown to VirusTotal when we found it.</p><p>The file is a 10.5 MB 64-bit Go program built with the Wails framework, with the product name gta6-pc-leak-launcher, obfuscated code and anti-debugging checks. It is the same size and template as Art-esp.exe from the same dataset (product name stalzone-launcher), which 3 of 69 engines flag as a trojan. The dataset also holds fake cheats and launchers such as NightRun.exe (14 of 64), autobuy.exe, RobRubLauncher.exe and Optimization.exe. That points to one builder reused for whatever game is trending.</p>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>Note</th></tr></thead><tbody>
+<tr><td>domain</td><td class="ioc">ad-gta6-leak-top[.]pages[.]dev</td><td>Lure page</td></tr>
+<tr><td>url</td><td class="ioc">https://huggingface[.]co/datasets/Dermecozxc/robru/resolve/main/GTA%20VI%20[.]exe</td><td>Download</td></tr>
+<tr><td>sha256</td><td class="ioc">27ef6b88a6e3c3ecda9aacd091ed789e3fb12bb6e69222ccb81f5f8404c3ab3c</td><td>GTA VI .exe, gta6-pc-leak-launcher (Go, Wails)</td></tr>
+<tr><td>sha256</td><td class="ioc">9eea35237a590e5c3e3d275353fe80e721d90e95c15fd0a0c489df6a82edbbe8</td><td>Art-esp.exe, stalzone-launcher, same template, 3/69</td></tr>
+<tr><td>sha256</td><td class="ioc">0f52a659b745591d70af8b72b2508418bdedbcf33e2ca4fab80cab99b9b8bc90</td><td>NightRun.exe, same dataset, 14/64</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster lead">
+  <h3>&quot;Free PS5 + GTA 6&quot; survey funnel <span class="sub">Verified scam</span></h3>
+  <p>free-gta6-ps5.sellvrya[.]com runs a fake UK giveaway with a countdown and &quot;only 2 spots left&quot;. Every button leads to an affiliate tracker (app.trcefy[.]com, offer 25734) that collects email addresses and survey answers.</p>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>Note</th></tr></thead><tbody>
+<tr><td>domain</td><td class="ioc">free-gta6-ps5[.]sellvrya[.]com</td><td>Giveaway page</td></tr>
+<tr><td>domain</td><td class="ioc">app[.]trcefy[.]com</td><td>Affiliate tracker behind the buttons</td></tr>
+  </tbody></table>
+</section>
+<section class="cluster lead">
+  <h3>&quot;GTA 6 PC Download&quot; GitHub gists <span class="sub">Lead, being triaged</span></h3>
+  <p>Paste monitoring shows several GitHub gists titled &quot;GTA 6 PC Download 2026 — GTA VI Full Game for Windows&quot; and similar, posted from different throwaway accounts in the last week. Gists rank well in search and are a common way to push download links. We are checking where each one leads.</p>
+  <table class="iocs"><thead><tr><th>Type</th><th>Indicator</th><th>Note</th></tr></thead><tbody>
+<tr><td>string</td><td class="ioc">GTA 6 PC Download 2026 — GTA VI Full Game for Windows</td><td>Gist title</td></tr>
+<tr><td>string</td><td class="ioc">GTA 6 PC Download — Windows Setup, Requirements &amp; Status</td><td>Gist title</td></tr>
+  </tbody></table>
+</section>
+
+<h2>MITRE ATT&amp;CK mapping</h2>
+<table><thead><tr><th>Technique</th><th>Where we saw it</th></tr></thead><tbody>
+<tr><td>T1583.001 Acquire Infrastructure: Domains</td><td>Brand-bearing domains in every cluster; one certificate for four LW-B domains</td></tr>
+<tr><td>T1608.006 Stage Capabilities: SEO Poisoning</td><td>LW-B fake demo pages, LW-F search markup, “GTA 6 PC Download” gists</td></tr>
+<tr><td>T1204.002 User Execution: Malicious File</td><td>Fake launchers, installers and ZIPs in LW-A, B, C, D, E, I and J</td></tr>
+<tr><td>T1204.004 User Execution: Malicious Copy and Paste</td><td>LW-G (GTA6Cloud) asks users to paste a command into Windows Run</td></tr>
+<tr><td>T1219 Remote Access Tools</td><td>LW-A ScreenConnect client tied to one relay and instance</td></tr>
+<tr><td>T1555 / T1539 Credentials from Password Stores, Steal Web Session Cookie</td><td>Vidar (LW-B), PureLogs (LW-D), WARDEN (LW-E), stealer in LW-J</td></tr>
+<tr><td>T1485 Data Destruction</td><td>Chaos in LW-C</td></tr>
+<tr><td>T1027.001 Obfuscated Files: Binary Padding</td><td>LW-C ISOs over 100 GB, LW-D GTAVI.exe padded to about 81 MB</td></tr>
+<tr><td>T1105 Ingress Tool Transfer</td><td>LW-D second stage from GitHub; LW-I dropper writes gta6.exe to Temp</td></tr>
+</tbody></table>
+
+<h2>Hunting rules</h2>
+<p>The VirusTotal Livehunt rules we run, free to reuse. They are written for triage, so expect fan, news and memecoin sites among the hits.</p>
+<h3>Domains</h3><pre>/*
+  CyberLeek / GTA VI lure ecosystem - domain Livehunt
+  v1 2026-12-04 created; v2 2026-12-04 broadened after a coverage check:
+  the old bait-word list missed 11 of the 26 brand-bearing lure domains we know
+  (key, code, money-generator, APK, pre-order and Rockstar-store scams).
+  Collection rules for triage: they also catch fan, news and memecoin sites.
+*/
+import &quot;vt&quot;
+
+rule CL_new_domain_cyberleek
+{
+  meta:
+    author = &quot;VFP Threat Intel&quot;
+    description = &quot;New domains containing cyberleek (Netcraft: 121 by late Oct; VECERT: 355+ domains and subdomains)&quot;
+    target_entity = &quot;domain&quot;
+  condition:
+    vt.net.domain.new_domain and
+    vt.net.domain.raw icontains &quot;cyberleek&quot;
+}
+
+rule CL_new_domain_gta6_brand
+{
+  meta:
+    author = &quot;VFP Threat Intel&quot;
+    description = &quot;Any new domain carrying the GTA VI name: download, key, money-generator, APK, pre-order and access scams&quot;
+    target_entity = &quot;domain&quot;
+  condition:
+    vt.net.domain.new_domain and
+    (
+      vt.net.domain.raw icontains &quot;gta6&quot;  or
+      vt.net.domain.raw icontains &quot;gtavi&quot; or
+      vt.net.domain.raw icontains &quot;gta-6&quot; or
+      vt.net.domain.raw icontains &quot;gta-vi&quot; or
+      vt.net.domain.raw icontains &quot;gtasix&quot; or
+      vt.net.domain.raw icontains &quot;grandtheftauto6&quot; or
+      vt.net.domain.raw icontains &quot;grandtheftautovi&quot; or
+      vt.net.domain.raw icontains &quot;grand-theft-auto-6&quot; or
+      vt.net.domain.raw icontains &quot;grand-theft-auto-vi&quot;
+    )
+}
+
+rule CL_new_domain_rockstar_impersonation
+{
+  meta:
+    author = &quot;VFP Threat Intel&quot;
+    description = &quot;New domains posing as Rockstar Games: fake stores, pre-sales, launchers, support and login pages&quot;
+    target_entity = &quot;domain&quot;
+  condition:
+    vt.net.domain.new_domain and
+    vt.net.domain.raw icontains &quot;rockstar&quot; and
+    (
+      vt.net.domain.raw icontains &quot;game&quot;     or
+      vt.net.domain.raw icontains &quot;gta&quot;      or
+      vt.net.domain.raw icontains &quot;store&quot;    or
+      vt.net.domain.raw icontains &quot;shop&quot;     or
+      vt.net.domain.raw icontains &quot;launcher&quot; or
+      vt.net.domain.raw icontains &quot;oficial&quot;  or
+      vt.net.domain.raw icontains &quot;official&quot; or
+      vt.net.domain.raw icontains &quot;prevenda&quot; or
+      vt.net.domain.raw icontains &quot;preventa&quot; or
+      vt.net.domain.raw icontains &quot;preorder&quot; or
+      vt.net.domain.raw icontains &quot;pre-order&quot; or
+      vt.net.domain.raw icontains &quot;support&quot;  or
+      vt.net.domain.raw icontains &quot;login&quot;    or
+      vt.net.domain.raw icontains &quot;account&quot;  or
+      vt.net.domain.raw icontains &quot;download&quot;
+    ) and
+    not (
+      vt.net.domain.raw == &quot;rockstargames.com&quot; or
+      vt.net.domain.raw iendswith &quot;.rockstargames.com&quot;
+    )
+}
+
+rule CL_new_domain_vicecity_leonida_bait
+{
+  meta:
+    author = &quot;VFP Threat Intel&quot;
+    description = &quot;New domains using Vice City or Leonida with free-game, key, money or download bait&quot;
+    target_entity = &quot;domain&quot;
+  condition:
+    vt.net.domain.new_domain and
+    (
+      vt.net.domain.raw icontains &quot;vicecity&quot;  or
+      vt.net.domain.raw icontains &quot;vice-city&quot; or
+      vt.net.domain.raw icontains &quot;leonida&quot;
+    ) and
+    (
+      vt.net.domain.raw icontains &quot;free&quot;      or
+      vt.net.domain.raw icontains &quot;key&quot;       or
+      vt.net.domain.raw icontains &quot;code&quot;      or
+      vt.net.domain.raw icontains &quot;money&quot;     or
+      vt.net.domain.raw icontains &quot;cash&quot;      or
+      vt.net.domain.raw icontains &quot;download&quot;  or
+      vt.net.domain.raw icontains &quot;apk&quot;       or
+      vt.net.domain.raw icontains &quot;access&quot;    or
+      vt.net.domain.raw icontains &quot;leak&quot;      or
+      vt.net.domain.raw icontains &quot;beta&quot;      or
+      vt.net.domain.raw icontains &quot;launcher&quot;  or
+      vt.net.domain.raw icontains &quot;generator&quot; or
+      vt.net.domain.raw icontains &quot;giveaway&quot;
+    )
+}
+</pre>
+<h3>URLs (addition)</h3><pre>
+rule CL_new_url_gta6_scam_page
+{
+  meta:
+    author = &quot;VFP Threat Intel&quot;
+    description = &quot;New GTA VI URLs with free-key, code, money-generator, APK, unlock or verification bait (added v2 2026-12-04)&quot;
+    target_entity = &quot;url&quot;
+  condition:
+    vt.net.url.new_url and
+    (
+      vt.net.url.raw icontains &quot;gta6&quot;   or
+      vt.net.url.raw icontains &quot;gtavi&quot;  or
+      vt.net.url.raw icontains &quot;gta-6&quot;  or
+      vt.net.url.raw icontains &quot;gta_6&quot;  or
+      vt.net.url.raw icontains &quot;gta-vi&quot; or
+      vt.net.url.raw icontains &quot;gta%206&quot;
+    ) and
+    (
+      vt.net.url.raw icontains &quot;redeem&quot;    or
+      vt.net.url.raw icontains &quot;keygen&quot;    or
+      vt.net.url.raw icontains &quot;freekey&quot;   or
+      vt.net.url.raw icontains &quot;free-key&quot;  or
+      vt.net.url.raw icontains &quot;generator&quot; or
+      vt.net.url.raw icontains &quot;money&quot;     or
+      vt.net.url.raw icontains &quot;bonus&quot;     or
+      vt.net.url.raw icontains &quot;giveaway&quot;  or
+      vt.net.url.raw icontains &quot;unlock&quot;    or
+      vt.net.url.raw icontains &quot;verif&quot;     or
+      vt.net.url.raw icontains &quot;apk&quot;       or
+      vt.net.url.raw icontains &quot;crack&quot;     or
+      vt.net.url.raw icontains &quot;early-access&quot; or
+      vt.net.url.raw icontains &quot;launcher&quot;
+    )
+}
+</pre>
+<h3>Files (excerpt)</h3><pre>rule CL_file_gta6_named_executable_detected
+{
+  meta:
+    author = &quot;VFP Threat Intel&quot;
+    description = &quot;New detected executables, installers or archives submitted with a GTA VI name (v2: more name spellings)&quot;
+    target_entity = &quot;file&quot;
+  condition:
+    vt.metadata.new_file and
+    vt.metadata.analysis_stats.malicious &gt;= 3 and
+    (
+      vt.metadata.file_name icontains &quot;gta6&quot;  or
+      vt.metadata.file_name icontains &quot;gtavi&quot; or
+      vt.metadata.file_name icontains &quot;gta_6&quot; or
+      vt.metadata.file_name icontains &quot;gta 6&quot; or
+      vt.metadata.file_name icontains &quot;gta-6&quot; or
+      vt.metadata.file_name icontains &quot;gta vi&quot; or
+      vt.metadata.file_name icontains &quot;gta.vi&quot; or
+      vt.metadata.file_name icontains &quot;gta_vi&quot; or
+      vt.metadata.file_name icontains &quot;gta-vi&quot; or
+      vt.metadata.file_name icontains &quot;grand theft auto vi&quot; or
+      vt.metadata.file_name icontains &quot;grandtheftauto&quot;
+    )
+}
+
+rule CL_file_gta_android_app
+{
+  meta:
+    author = &quot;VFP Threat Intel&quot;
+    description = &quot;New Android apps named as GTA VI (there is no mobile version), any detection count (added v2 2026-12-04)&quot;
+    target_entity = &quot;file&quot;
+  condition:
+    vt.metadata.new_file and
+    vt.metadata.file_type == vt.FileType.ANDROID and
+    (
+      vt.metadata.file_name icontains &quot;gta6&quot;  or
+      vt.metadata.file_name icontains &quot;gtavi&quot; or
+      vt.metadata.file_name icontains &quot;gta_6&quot; or
+      vt.metadata.file_name icontains &quot;gta 6&quot; or
+      vt.metadata.file_name icontains &quot;gta-6&quot; or
+      vt.metadata.file_name icontains &quot;gta vi&quot; or
+      vt.metadata.file_name icontains &quot;gta.vi&quot; or
+      vt.metadata.file_name icontains &quot;gta_vi&quot; or
+      vt.metadata.file_name icontains &quot;grand theft auto&quot;
+    )
+}
+</pre>
+
+<h2>Sources and credits</h2>
+<ul>
+<li><a href="https://www.netcraft.com/blog/how-attackers-are-capitalizing-on-the-hype-around-the-grand-theft-auto-vi-release">Netcraft</a></li><li><a href="https://intelinsights.substack.com/p/behind-the-leak">Cyber Intelligence Insights</a></li><li><a href="https://www.malwarebytes.com/blog/news/2026/08/fake-gta-6-extended-look-and-demo-sites-deliver-an-infostealer">Malwarebytes</a></li><li><a href="https://www.malwarebytes.com/blog/news/2026/09/fake-gta-6-leaked-copy-drains-your-crypto-wallet">Malwarebytes</a></li><li><a href="https://www.huntress.com/blog/fake-gta6-download-malware-analysis">Huntress</a></li><li><a href="https://www.cynet.com/blog/download-gta6-for-free-inside-the-malware-trap/">Cynet</a></li><li><a href="https://blog.vecertfoundation.org/news/cyberleek-malware-campaign-355-domains-fake-gta6-pc-launchers">VECERT Foundation</a></li><li><a href="https://bitdefender.com/en-us/blog/labs/fake-gta-vi-pc-client-malware-clickfix">Bitdefender</a></li><li><a href="https://www.welivesecurity.com/en/cybersecurity/gta-vi-isnt-out-yet-scams-full-swing/">ESET</a></li>
+</ul>
+
+<footer>
+  <p>Grand Theft Auto VI is available only on PlayStation 5 and Xbox Series X|S. Rockstar Games has announced no PC, mobile or demo version. If you ran a fake download, change your passwords from another device and follow the steps at <a href="https://vicentefp99-afk.github.io/gta6-lure-watch/#help">https://vicentefp99-afk.github.io/gta6-lure-watch/#help</a>.</p>
+  <p>Indicators are defanged with [.]. This report contains no samples or download links to payloads. Contact: <a href="https://x.com/VFPThreatIntel">@VFPThreatIntel</a> on X.</p>
+</footer>
+</main>
+</body>
+</html>
