@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:20:00+01:00",
+ "updated": "2026-12-04T18:10:00+01:00",
  "official": {
   "released": "2026-11-19",
   "platforms": "PlayStation 5 and Xbox Series X|S",
@@ -694,8 +694,8 @@
   {
    "type": "site",
    "value": "play-gta6.top",
-   "lure": "\"Play GTA 6 in your browser\" page that also offers the \"complete leaked PC build\" behind a fake security check",
-   "verdict": "scam",
+   "lure": "\"Play GTA 6 in your browser\" page. The Play and Download buttons open a fake Cloudflare check that copies a command and tells you to paste it into Windows Run",
+   "verdict": "malware",
    "first": "2026-12-04",
    "check": "verified",
    "sources": [
@@ -708,8 +708,8 @@
   {
    "type": "site",
    "value": "gta6-playnow.click",
-   "lure": "Same \"GTA 6 in your browser\" page with a fake \"leaked PC build\" download behind a security check",
-   "verdict": "scam",
+   "lure": "Same \"GTA 6 in your browser\" page. The buttons open a fake Cloudflare check that tells you to paste a command into Windows Run",
+   "verdict": "malware",
    "first": "2026-12-04",
    "check": "verified",
    "sources": [
@@ -962,16 +962,62 @@
    "type": "file",
    "value": "GTA VI .exe",
    "sha256": "27ef6b88a6e3c3ecda9aacd091ed789e3fb12bb6e69222ccb81f5f8404c3ab3c",
-   "lure": "New: the launcher from ad-gta6-leak-top.pages.dev. A 10.5 MB Windows program built from the same template as a file flagged as a trojan, stored next to other malware",
+   "lure": "The launcher from ad-gta6-leak-top.pages.dev. It fetches a second program from a server that has handed out password stealers",
    "verdict": "malware",
    "first": "2026-12-04",
    "check": "verified",
    "sources": [
     "watch"
-   ]
+   ],
+   "det": "3/70"
+  },
+  {
+   "type": "site",
+   "value": "gtavi-play.cfd",
+   "lure": "Another copy of the \"GTA 6 in your browser\" page with the same fake Cloudflare check",
+   "verdict": "malware",
+   "first": "2026-11-26",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "status": "quiet",
+   "statusNote": "Domain still active, server not answering",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "site",
+   "value": "uzbvidt.club",
+   "lure": "Hidden stop behind \"GTA 6 PC Download\" pages on GitHub: forwards you to a 99 MB InstaIler_by_DevLabs.zip",
+   "verdict": "malware",
+   "first": "2026-11-30",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "status": "live",
+   "statusNote": "Still online",
+   "statusDate": "2026-12-04"
+  },
+  {
+   "type": "file",
+   "value": "InstaIler_by_DevLabs.zip",
+   "sha256": "db5c1a47478d1ffdb5d7161833d7b8554bd86d01c243f0eb0249db54be9d5396",
+   "lure": "The download behind the \"GTA 6 PC Download\" GitHub pages: a 99 MB ZIP of junk files around an installer that sets up a hidden script",
+   "verdict": "malware",
+   "first": "2026-11-30",
+   "check": "verified",
+   "sources": [
+    "watch"
+   ],
+   "det": "0/93"
   }
  ],
  "log": [
+  {
+   "date": "2026-12-04",
+   "text": "Update: the two \"play GTA 6 in your browser\" pages are worse than we first said. Their Play button opens a fake Cloudflare check that tells you to paste a command into Windows. That command installs malware, so we now list them as malware. We also traced the \"GTA 6 PC Download\" pages on GitHub to a hidden download site and a 99 MB ZIP, and added both. Never paste anything a website asks you to paste into Windows Run, PowerShell or Terminal."
+  },
   {
    "date": "2026-12-04",
    "text": "New way to spot fakes early: we now watch newly registered GTA 6 websites and chat channels. First catch: two \"play GTA 6 in your browser\" pages with a fake PC download, a fake \"GTA VI PC LEAK\" launcher stored on Hugging Face, and a fake \"free PS5 + GTA 6\" giveaway. All five are on the list."
