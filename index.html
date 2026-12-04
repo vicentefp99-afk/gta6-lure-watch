@@ -207,6 +207,7 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .tick{position:absolute;bottom:-22px;font-size:12px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
 .ev{position:absolute;top:0;bottom:0;border-left:2px dashed #8f7fb0}
 .ev span{position:absolute;top:0;left:4px;font-size:12px;color:var(--mute);white-space:nowrap}
+.ev:nth-child(3) span{top:16px}
 .dot{position:absolute;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--red);color:#fff;font:14px/28px Anton,Impact,sans-serif;text-align:center;border:2px solid var(--bg);text-decoration:none;box-shadow:0 0 10px #ff2e4d88}
 .dot.scam{background:var(--scam);color:#1a0a1f;box-shadow:0 0 10px #ff8c4288}.dot.fake{background:var(--fake);box-shadow:none}
 .gangs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
@@ -215,6 +216,8 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .gang .id{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--orange));color:#1a0a1f;font-size:18px;display:grid;place-items:center}
 .gang p{margin:8px 0 0}
 .gang .meta{font-size:13px;color:var(--mute)}
+.gang .code{margin:4px 0 0;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);letter-spacing:.04em}
+.gang .vt{margin-top:12px}.gang .vt a{font-weight:600;font-size:14px}
 .lead{max-width:70ch;margin:0 0 18px;color:var(--mute)}
 @media(max-width:600px){.ev span{display:none}}
 </style>
@@ -278,9 +281,9 @@ function render(){
   const n=k=>L.filter(x=>x.verdict===k).length;
   $('#figs').innerHTML=`<span><b>${L.length}</b>flagged</span><span><b>${n('malware')}</b>malware</span><span><b>${n('scam')}</b>scams</span><span><b>${D.gangs.length}</b>gangs</span><span><b>${L.filter(x=>x.status==='live').length}</b>still live</span><span><b>${L.filter(x=>x.status==='offline').length}</b>already offline</span>`;
   const rows=L.filter(x=>filter==='all'?true:filter==='file'?x.type==='file':filter==='live'?x.status==='live':x.verdict===filter);
-  $('#rows').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Site or file"><span class="ioc">${esc(x.type==='site'?defang(x.value):x.value)}</span>${x.sha256?`<span class="hash ioc">${esc(x.sha256.slice(0,16))}…</span>`:''}${x.status?`<span class="st ${esc(x.status)}">${esc(ST[x.status]||'')}${x.status==='offline'&&x.statusNote?': '+esc(x.statusNote.toLowerCase()):''}</span>`:''}${x.reported&&x.status!=='offline'?`<span class="st">Takedown requested ${esc(fmt(x.reported))}</span>`:''}</td><td data-l="Offers">${esc(x.lure)}</td><td data-l="Verdict"><span class="tag ${esc(x.verdict)}">${esc(VERD[x.verdict]||x.verdict)}</span>${x.det?` <span class="chk">${esc(x.det)} engines</span>`:''}</td><td data-l="Gang">${esc(x.gang||'–')}</td><td data-l="First seen" class="nowrap">${esc(fmt(x.first))}</td><td data-l="Checked" class="chk">${x.check==='verified'?'Verified':'Reported'}</td><td data-l="Source" class="src">${srcLinks(x.sources)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Nothing in this view.</td></tr>`;
+  $('#rows').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Site or file"><span class="ioc">${esc(x.type==='site'?defang(x.value):x.value)}</span>${x.sha256?`<span class="hash ioc">${esc(x.sha256.slice(0,16))}…</span>`:''}${x.status?`<span class="st ${esc(x.status)}">${esc(ST[x.status]||'')}${x.status==='offline'&&x.statusNote?': '+esc(x.statusNote.toLowerCase()):''}</span>`:''}${x.reported&&x.status!=='offline'?`<span class="st">Takedown requested ${esc(fmt(x.reported))}</span>`:''}</td><td data-l="Offers">${esc(x.lure)}</td><td data-l="Verdict"><span class="tag ${esc(x.verdict)}">${esc(VERD[x.verdict]||x.verdict)}</span>${x.det?` <span class="chk">${esc(x.det)} engines</span>`:''}</td><td data-l="Gang">${x.gang?`<a href="#gang-${esc(x.gang)}">LW-${esc(x.gang)}</a>`:'–'}</td><td data-l="First seen" class="nowrap">${esc(fmt(x.first))}</td><td data-l="Checked" class="chk">${x.check==='verified'?'Verified':'Reported'}</td><td data-l="Source" class="src">${srcLinks(x.sources)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Nothing in this view.</td></tr>`;
   $('#gangsTitle').innerHTML=`${D.gangs.length} different gangs, <span>one stolen name</span>`;
-  $('#gangs').innerHTML=D.gangs.map(g=>`<article class="gang" id="gang-${esc(g.id)}"><h3><span class="id">${esc(g.id)}</span>${esc(g.name)}</h3><p class="meta">Since ${esc(fmt(g.since))} · ${esc(PAY[g.payload]||'')} · ${g.check==='verified'?'Verified by us':'Reported, not yet re-checked'}</p><p><strong>How it gets you:</strong> ${esc(g.how)}</p><p><strong>What it installs:</strong> ${esc(g.payloadText)}</p><p><strong>Evidence:</strong> ${esc(g.evidence)}</p><p class="meta">Source: ${srcLinks(g.sources)}</p></article>`).join('');
+  $('#gangs').innerHTML=D.gangs.map(g=>`<article class="gang" id="gang-${esc(g.id)}"><h3><span class="id">${esc(g.id)}</span>${esc(g.nick||g.name)}</h3><p class="code">${esc(g.code||'')}${g.nick?' · '+esc(g.name):''}</p><p class="meta">Since ${esc(fmt(g.since))} · ${esc(PAY[g.payload]||'')} · ${g.check==='verified'?'Verified by us':'Reported, not yet re-checked'}</p><p><strong>How it gets you:</strong> ${esc(g.how)}</p><p><strong>What it installs:</strong> ${esc(g.payloadText)}</p><p><strong>Evidence:</strong> ${esc(g.evidence)}</p><p class="meta">Source: ${srcLinks(g.sources)}</p>${g.vt?`<p class="vt"><a href="${esc(g.vt)}" rel="noopener" target="_blank">All its sites and files on VirusTotal ↗</a></p>`:''}</article>`).join('');
   drawTime();
   $('#logs').innerHTML=D.log.map(l=>`<li><time>${esc(fmt(l.date))}</time><span>${esc(l.text)}</span></li>`).join('');
   $('#upd').textContent=new Date(D.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -293,7 +296,7 @@ function drawTime(){
   const months=[['2026-08-15','Aug'],['2026-09-15','Sep'],['2026-10-15','Oct'],['2026-11-15','Nov'],['2026-12-04','Dec']];
   const order=[...D.gangs].sort((a,b)=>a.since<b.since?-1:1);
   const kind=g=>g.payload==='drainer'?'scam':g.payload==='none'?'fake':'';
-  box.innerHTML=evs.map(([d,l])=>`<div class="ev" style="left:${pos(d)}%"><span>${esc(l)}</span></div>`).join('')+months.map(([d,l])=>`<div class="tick" style="left:${pos(d)}%">${l}</div>`).join('')+order.map((g,i)=>`<a class="dot ${kind(g)}" href="#gang-${esc(g.id)}" title="${esc(g.name)}, ${esc(fmt(g.since))}" style="left:${pos(g.since)}%;bottom:${8+(i%3)*30}px">${esc(g.id)}</a>`).join('');
+  box.innerHTML=evs.map(([d,l])=>`<div class="ev" style="left:${pos(d)}%"><span>${esc(l)}</span></div>`).join('')+months.map(([d,l])=>`<div class="tick" style="left:${pos(d)}%">${l}</div>`).join('')+order.map((g,i)=>`<a class="dot ${kind(g)}" href="#gang-${esc(g.id)}" title="${esc(g.code||'')} ${esc(g.nick||g.name)}, ${esc(fmt(g.since))}" style="left:${pos(g.since)}%;bottom:${8+(i%3)*30}px">${esc(g.id)}</a>`).join('');
 }
 
 function norm(raw){return raw.trim().toLowerCase().replace(/\[\.\]/g,'.').replace(/^hxxp/,'http')}
@@ -315,7 +318,7 @@ function check(raw){
     const worst=['malware','scam','fake','watch'].find(k=>hits.some(h=>h.verdict===k));
     const g=D.gangs.find(g=>g.id===hits[0].gang);
     v.className='verdict '+worst;
-    v.innerHTML=`<h3>On our list: ${esc(VERD[worst])}</h3>`+hits.map(h=>`<p><strong>${esc(h.type==='site'?defang(h.value):h.value)}</strong>: ${esc(h.lure)}.${h.status==='live'?' <strong>It is still online.</strong>':h.status==='offline'?' It is offline now, but copies come back under new names.':''}</p>`).join('')+(g?`<p>${esc(g.payloadText)} <a href="#gang-${esc(g.id)}">See gang ${esc(g.id)}</a>.</p>`:'')+`<p>Don't download or run it. <a href="#help">Ran it already?</a></p>`;return}
+    v.innerHTML=`<h3>On our list: ${esc(VERD[worst])}</h3>`+hits.map(h=>`<p><strong>${esc(h.type==='site'?defang(h.value):h.value)}</strong>: ${esc(h.lure)}.${h.status==='live'?' <strong>It is still online.</strong>':h.status==='offline'?' It is offline now, but copies come back under new names.':''}</p>`).join('')+(g?`<p>${esc(g.payloadText)} <a href="#gang-${esc(g.id)}">See gang ${esc(g.code||g.id)} "${esc(g.nick||g.name)}"</a>.</p>`:'')+`<p>Don't download or run it. <a href="#help">Ran it already?</a></p>`;return}
   if(host&&OFFICIAL.some(o=>host===o||host.endsWith('.'+o))){v.className='verdict ok';v.innerHTML=`<h3>Official domain</h3><p>${esc(defang(host))} belongs to Rockstar, Sony, Microsoft or Take-Two. Still, these companies offer no PC or mobile download of GTA VI.</p>`;return}
   const gta=/(gta.?(6|vi)\b|gta6|gtavi|grand.?theft.?auto.?(6|vi)|cyberleek)/.test(s);
   const bait=/(download|pc|launcher|crack|apk|beta|demo|leak|free|exe|zip|rar|iso|msi|cloud|port|key|setup|install|mobile|android|ios)/.test(s);
